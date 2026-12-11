@@ -6,10 +6,10 @@
   <title>Mostafa Zaky — Digital Business Card</title>
   <style>
     :root {
-      --bg-outer: #050809;
+      --bg-outer: #080d0f;
       --bg-card: #080d0f;
-      --bg-panel: #12181b;
-      --border-panel: #222c30;
+      --bg-panel: #141b1e;
+      --border-panel: #242e33;
       --text-main: #f5f7f8;
       --text-muted: #98a4a8;
       --accent-gold: #f5b82e;
@@ -29,31 +29,35 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       display: flex;
       justify-content: center;
-      min-height: 100vh;
+      min-height: 100dvh;
     }
 
     .card-container {
       width: 100%;
       max-width: 480px;
+      min-height: 100dvh;
       background-color: var(--bg-card);
       position: relative;
-      padding-bottom: 10px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding-bottom: 16px;
     }
 
-    /* Foto superior más corta manteniendo mismo ancho */
+    /* Imagen superior completa sin compactar ni cortar de forma agresiva */
     .hero-wrapper {
       position: relative;
       width: 100%;
-      height: 245px;
       overflow: hidden;
       background-color: #151c1f;
     }
 
     .hero-photo {
       width: 100%;
-      height: 100%;
+      height: auto;
+      max-height: 430px;
       object-fit: cover;
-      object-position: center 20%;
+      object-position: center top;
       display: block;
     }
 
@@ -62,9 +66,8 @@
       inset: 0;
       background: linear-gradient(
         to bottom,
-        rgba(8, 13, 15, 0.04) 0%,
-        rgba(8, 13, 15, 0.25) 38%,
-        rgba(8, 13, 15, 0.92) 82%,
+        rgba(8, 13, 15, 0) 45%,
+        rgba(8, 13, 15, 0.75) 82%,
         var(--bg-card) 100%
       );
       pointer-events: none;
@@ -73,24 +76,24 @@
     /* Selector EN / ES */
     .lang-switcher {
       position: absolute;
-      top: 10px;
-      right: 10px;
+      top: 14px;
+      right: 14px;
       z-index: 10;
       display: flex;
       align-items: center;
       background-color: rgba(25, 29, 31, 0.85);
-      border: 1px solid rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.14);
       border-radius: 999px;
-      padding: 2px;
+      padding: 3px;
     }
 
     .lang-btn {
       border: none;
       background: transparent;
       color: #d0d7da;
-      font-size: 10.5px;
+      font-size: 11px;
       font-weight: 700;
-      padding: 2px 8px;
+      padding: 4px 10px;
       border-radius: 999px;
       cursor: pointer;
     }
@@ -100,57 +103,59 @@
       color: #ffffff;
     }
 
-    /* Nombre y puesto */
+    /* Nombre y puesto con tamaños originales */
     .hero-info {
       position: absolute;
-      left: 16px;
-      right: 16px;
-      bottom: 2px;
+      left: 20px;
+      right: 20px;
+      bottom: 8px;
       z-index: 5;
     }
 
     .name-heading {
-      font-size: 27px;
-      line-height: 1.02;
+      font-size: 36px;
+      line-height: 1.04;
       font-weight: 800;
       letter-spacing: 0.3px;
       color: #ffffff;
       text-transform: uppercase;
-      margin-bottom: 3px;
+      margin-bottom: 6px;
     }
 
     .role-title {
-      font-size: 14.5px;
+      font-size: 17px;
       font-weight: 700;
       color: var(--accent-gold);
-      margin-bottom: 1px;
+      margin-bottom: 3px;
     }
 
     .role-subtitle {
-      font-size: 11.5px;
-      line-height: 1.22;
+      font-size: 13.5px;
+      line-height: 1.3;
       color: #d7e0e3;
     }
 
-    /* Contenido inferior compacto */
+    /* Contenido inferior */
     .content-body {
-      padding: 5px 16px 0;
+      padding: 8px 20px 0;
       display: flex;
       flex-direction: column;
-      gap: 7px;
+      gap: 12px;
+      flex: 1;
+      justify-content: space-between;
     }
 
     .specialty-row {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 14px;
     }
 
     .specialty-icon-box {
-      width: 32px;
-      height: 32px;
-      min-width: 32px;
-      border-radius: 8px;
+      width: 42px;
+      height: 42px;
+      min-width: 42px;
+      border-radius: 10px;
       background-color: #15221b;
       border: 1px solid #23382c;
       display: flex;
@@ -160,8 +165,8 @@
     }
 
     .specialty-text {
-      font-size: 12.5px;
-      line-height: 1.2;
+      font-size: 15px;
+      line-height: 1.28;
       font-weight: 500;
       color: #eef3f5;
     }
@@ -171,12 +176,12 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 6px;
+      gap: 10px;
     }
 
     .circle-btn {
-      width: 38px;
-      height: 38px;
+      width: 50px;
+      height: 50px;
       border-radius: 50%;
       background-color: var(--btn-white);
       color: var(--btn-icon);
@@ -189,8 +194,8 @@
     }
 
     .circle-btn svg {
-      width: 17px;
-      height: 17px;
+      width: 21px;
+      height: 21px;
       fill: currentColor;
     }
 
@@ -198,20 +203,20 @@
     .info-box {
       background-color: var(--bg-panel);
       border: 1px solid var(--border-panel);
-      border-radius: 10px;
-      padding: 8px 12px;
+      border-radius: 14px;
+      padding: 13px 16px;
     }
 
     .info-box-title {
-      font-size: 13px;
+      font-size: 15px;
       font-weight: 700;
       color: #ffffff;
-      margin-bottom: 2px;
+      margin-bottom: 5px;
     }
 
     .info-box-text {
-      font-size: 12px;
-      line-height: 1.28;
+      font-size: 13.5px;
+      line-height: 1.38;
       color: #d0d9dc;
     }
 
@@ -219,8 +224,8 @@
     .contact-lines {
       display: flex;
       flex-direction: column;
-      gap: 1px;
-      font-size: 12.5px;
+      gap: 4px;
+      font-size: 14px;
       color: #dce4e7;
     }
 
@@ -234,23 +239,23 @@
     .qr-card {
       background-color: var(--bg-panel);
       border: 1px solid var(--border-panel);
-      border-radius: 10px;
-      padding: 8px 12px;
+      border-radius: 14px;
+      padding: 13px 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 14px;
     }
 
     .qr-title {
-      font-size: 13px;
+      font-size: 15px;
       font-weight: 700;
       color: #ffffff;
-      margin-bottom: 2px;
+      margin-bottom: 3px;
     }
 
     .qr-subtitle {
-      font-size: 11px;
+      font-size: 12.5px;
       color: var(--text-muted);
     }
 
@@ -262,12 +267,12 @@
     }
 
     .qr-box {
-      width: 58px;
-      height: 58px;
-      min-width: 58px;
+      width: 78px;
+      height: 78px;
+      min-width: 78px;
       background-color: #ffffff;
-      border-radius: 7px;
-      padding: 4px;
+      border-radius: 8px;
+      padding: 5px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -282,15 +287,15 @@
 
     .toast-notice {
       position: fixed;
-      bottom: 14px;
+      bottom: 18px;
       left: 50%;
       transform: translateX(-50%);
       background-color: #202c31;
       color: #ffffff;
       border: 1px solid #35474f;
-      padding: 7px 14px;
+      padding: 8px 16px;
       border-radius: 999px;
-      font-size: 12.5px;
+      font-size: 13px;
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.25s ease;
@@ -305,7 +310,6 @@
 <body>
   <main class="card-container">
     <section class="hero-wrapper">
-      <!-- Sube tu foto con el nombre foto.jpg junto a index.html -->
       <img src="foto.jpg" alt="Mostafa Zaky" class="hero-photo" />
       <div class="hero-gradient"></div>
 
@@ -324,7 +328,7 @@
     <section class="content-body">
       <div class="specialty-row">
         <div class="specialty-icon-box" aria-hidden="true">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
             <rect x="4" y="3" width="16" height="18" rx="2" />
             <line x1="8" y1="7" x2="10" y2="7" />
             <line x1="14" y1="7" x2="16" y2="7" />
