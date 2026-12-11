@@ -26,41 +26,31 @@
       padding: 0;
     }
 
-    html, body {
-      height: 100dvh;
-      overflow: hidden;
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       background-color: var(--bg-page);
       color: var(--text-primary);
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-    }
-
-    body {
+      min-height: 100vh;
       display: flex;
       justify-content: center;
-      align-items: center;
-      padding: 6px 10px;
+      align-items: flex-start;
+      padding: 14px 12px 32px;
     }
 
     .card-wrapper {
       width: 100%;
-      max-width: 420px;
-      height: calc(100dvh - 12px);
+      max-width: 430px;
       background-color: var(--bg-page);
-      border-radius: 20px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 6px;
+      border-radius: 26px;
       overflow: hidden;
     }
 
-    /* La foto se adapta al espacio disponible para que todo entre en 1 pantalla */
+    /* Hero Image Section con proporción amplia original */
     .hero-section {
       position: relative;
       width: 100%;
-      flex: 1 1 auto;
-      min-height: 150px;
-      border-radius: 18px;
+      height: 465px;
+      border-radius: 24px;
       overflow: hidden;
       background-color: #162227;
     }
@@ -69,7 +59,7 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: center 15%;
+      object-position: center 18%;
       display: block;
     }
 
@@ -78,32 +68,34 @@
       inset: 0;
       background: linear-gradient(
         to bottom,
-        rgba(7, 16, 19, 0.06) 0%,
-        rgba(7, 16, 19, 0.16) 42%,
-        rgba(7, 16, 19, 0.84) 76%,
-        rgba(7, 16, 19, 0.99) 100%
+        rgba(7, 16, 19, 0.08) 0%,
+        rgba(7, 16, 19, 0.15) 45%,
+        rgba(7, 16, 19, 0.78) 78%,
+        rgba(7, 16, 19, 0.98) 100%
       );
       pointer-events: none;
     }
 
+    /* Language Switcher */
     .lang-switch {
       position: absolute;
-      top: 10px;
-      right: 10px;
+      top: 14px;
+      right: 14px;
       z-index: 3;
       display: flex;
-      gap: 5px;
+      gap: 6px;
     }
 
     .lang-btn {
       border: none;
       border-radius: 999px;
-      padding: 4px 10px;
-      font-size: 11px;
+      padding: 6px 12px;
+      font-size: 12px;
       font-weight: 700;
       cursor: pointer;
       background-color: rgba(36, 44, 48, 0.88);
       color: var(--text-primary);
+      transition: background-color 0.2s ease, color 0.2s ease;
     }
 
     .lang-btn.active {
@@ -111,43 +103,44 @@
       color: var(--accent-gold-text);
     }
 
+    /* Name & Role desplazados más abajo */
     .hero-text {
       position: absolute;
-      left: 14px;
-      right: 14px;
-      bottom: 6px;
+      left: 20px;
+      right: 20px;
+      bottom: 12px;
       z-index: 2;
     }
 
     .hero-name {
-      font-size: clamp(22px, 5.6vw, 28px);
-      line-height: 1.02;
+      font-size: 38px;
+      line-height: 1.04;
       font-weight: 700;
       letter-spacing: -0.02em;
       color: var(--white);
       text-transform: uppercase;
-      margin-bottom: 3px;
+      margin-bottom: 10px;
     }
 
     .hero-role {
-      font-size: clamp(13px, 3.5vw, 15px);
-      line-height: 1.15;
+      font-size: 20px;
+      line-height: 1.25;
       font-weight: 600;
       color: var(--accent-gold);
     }
 
+    /* Specialty Row */
     .specialty-row {
       display: flex;
       align-items: center;
-      gap: 10px;
-      padding: 2px 6px;
-      flex-shrink: 0;
+      gap: 14px;
+      padding: 18px 20px 14px;
     }
 
     .specialty-icon-box {
-      width: 30px;
-      height: 30px;
-      border-radius: 8px;
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
       background-color: #13281e;
       border: 1px solid rgba(98, 175, 114, 0.28);
       display: flex;
@@ -158,24 +151,24 @@
     }
 
     .specialty-text {
-      font-size: 12.5px;
-      line-height: 1.2;
+      font-size: 17px;
+      line-height: 1.3;
       font-weight: 500;
       color: var(--text-primary);
     }
 
+    /* Quick Action Buttons */
     .actions-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 8px;
-      padding: 2px 4px;
-      flex-shrink: 0;
+      gap: 10px;
+      padding: 12px 16px 22px;
     }
 
     .action-btn {
-      width: 40px;
-      height: 40px;
+      width: 56px;
+      height: 56px;
       border-radius: 50%;
       background-color: var(--white);
       color: #0b1417;
@@ -185,41 +178,48 @@
       justify-content: center;
       text-decoration: none;
       cursor: pointer;
+      transition: transform 0.15s ease, opacity 0.15s ease;
       flex-shrink: 0;
     }
 
+    .action-btn:hover {
+      transform: translateY(-2px);
+      opacity: 0.95;
+    }
+
+    /* About Box */
     .about-card {
-      padding: 9px 12px;
-      border-radius: 14px;
+      margin: 0 14px 20px;
+      padding: 20px;
+      border-radius: 18px;
       background-color: var(--bg-card);
       border: 1px solid var(--border-subtle);
-      flex-shrink: 0;
     }
 
     .about-title {
-      font-size: 13px;
+      font-size: 18px;
       font-weight: 700;
       color: var(--white);
-      margin-bottom: 3px;
+      margin-bottom: 10px;
     }
 
     .about-desc {
-      font-size: 11.5px;
-      line-height: 1.3;
+      font-size: 16px;
+      line-height: 1.48;
       color: #cfd8dd;
     }
 
+    /* Contact Details List */
     .contact-details {
-      padding: 0 6px;
+      padding: 0 20px 20px;
       display: flex;
       flex-direction: column;
-      gap: 2px;
-      flex-shrink: 0;
+      gap: 8px;
     }
 
     .contact-line {
-      font-size: 12px;
-      line-height: 1.25;
+      font-size: 17px;
+      line-height: 1.45;
       color: #cfd8dd;
     }
 
@@ -229,16 +229,21 @@
       font-weight: 500;
     }
 
+    .contact-line a:hover {
+      color: var(--accent-gold);
+    }
+
+    /* QR Box */
     .qr-card {
-      padding: 9px 12px;
-      border-radius: 14px;
+      margin: 0 14px;
+      padding: 18px 16px;
+      border-radius: 18px;
       background-color: var(--bg-card);
       border: 1px solid var(--border-subtle);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      flex-shrink: 0;
+      gap: 14px;
     }
 
     .qr-meta {
@@ -247,23 +252,23 @@
     }
 
     .qr-title {
-      font-size: 13px;
+      font-size: 18px;
       font-weight: 700;
       color: var(--white);
-      margin-bottom: 2px;
+      margin-bottom: 6px;
     }
 
     .qr-subtitle {
-      font-size: 11.5px;
-      line-height: 1.2;
+      font-size: 15px;
+      line-height: 1.35;
       color: var(--text-secondary);
     }
 
     .qr-box {
-      width: 68px;
-      height: 68px;
-      padding: 4px;
-      border-radius: 9px;
+      width: 112px;
+      height: 112px;
+      padding: 8px;
+      border-radius: 14px;
       background-color: var(--white);
       display: flex;
       align-items: center;
@@ -273,21 +278,21 @@
 
     .qr-box canvas,
     .qr-box img {
-      width: 60px !important;
-      height: 60px !important;
+      width: 96px !important;
+      height: 96px !important;
       display: block;
     }
 
     .toast {
       position: fixed;
-      bottom: 14px;
+      bottom: 20px;
       left: 50%;
       transform: translateX(-50%) translateY(20px);
       background-color: var(--accent-gold);
       color: var(--accent-gold-text);
-      font-size: 12px;
+      font-size: 13px;
       font-weight: 600;
-      padding: 7px 14px;
+      padding: 10px 16px;
       border-radius: 999px;
       opacity: 0;
       pointer-events: none;
@@ -321,7 +326,7 @@
 
     <section class="specialty-row">
       <div class="specialty-icon-box" aria-hidden="true">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <rect x="4" y="3" width="16" height="18" rx="2" />
           <path d="M9 7h2" />
           <path d="M13 7h2" />
@@ -335,35 +340,40 @@
     </section>
 
     <section class="actions-row" aria-label="Quick actions">
+      <!-- Llamada -->
       <a class="action-btn" href="tel:+201096137972" aria-label="Call Mostafa Zaky">
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
           <path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.58a1 1 0 0 1-.24 1.01l-2.21 2.2z" />
         </svg>
       </a>
 
+      <!-- Correo -->
       <a class="action-btn" href="mailto:mostafazaky.eng@gmail.com" aria-label="Email Mostafa Zaky">
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <rect x="3" y="5" width="18" height="14" rx="2" />
           <path d="m3 7 9 6 9-6" />
         </svg>
       </a>
 
+      <!-- WhatsApp -->
       <a class="action-btn" href="https://wa.me/201096137972" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp Mostafa Zaky">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
           <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.82 14.07c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.15.11-1.85-.11-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.27-5.06-4.47-.15-.2-1.21-1.61-1.21-3.07 0-1.46.76-2.18 1.03-2.48.27-.3.6-.37.8-.37h.57c.18 0 .43-.07.67.51.24.58.83 2.02.9 2.17.08.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.39-.45.52-.15.15-.3.31-.13.6.17.3.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.36 1.46.3.15.47.12.64-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.96.3.15.5.22.57.34.08.12.08.71-.16 1.39z" />
         </svg>
       </a>
 
+      <!-- Instagram -->
       <a class="action-btn" href="https://instagram.com/mosccs" target="_blank" rel="noopener noreferrer" aria-label="Instagram @mosccs">
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <rect x="3" y="3" width="18" height="18" rx="5" />
           <circle cx="12" cy="12" r="4" />
           <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
         </svg>
       </a>
 
+      <!-- Compartir -->
       <button type="button" class="action-btn" onclick="shareCard()" aria-label="Share card">
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M12 15V3" />
           <path d="m7 8 5-5 5 5" />
           <path d="M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4" />
@@ -484,8 +494,8 @@
         qrContainer.innerHTML = '';
         new QRCode(qrContainer, {
           text: targetUrl,
-          width: 60,
-          height: 60,
+          width: 96,
+          height: 96,
           colorDark: '#0b1417',
           colorLight: '#ffffff',
           correctLevel: QRCode.CorrectLevel.M
