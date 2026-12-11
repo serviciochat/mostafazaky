@@ -4,21 +4,17 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Mostafa Zaky — Digital Business Card</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
   <style>
     :root {
-      --bg-page: #071013;
-      --bg-card: #0c171b;
-      --bg-surface: #122026;
-      --border-subtle: rgba(255, 255, 255, 0.08);
-      --text-primary: #f5f7f8;
-      --text-secondary: #a8b5bc;
-      --accent-gold: #f2b705;
-      --accent-gold-text: #111417;
-      --white: #ffffff;
+      --bg-outer: #090d0e;
+      --bg-card: #0b1113;
+      --bg-panel: #151d20;
+      --border-panel: #253034;
+      --text-main: #f4f7f8;
+      --text-muted: #9aa7ac;
+      --accent-gold: #f5b82e;
+      --btn-white: #ffffff;
+      --btn-icon: #0b1113;
     }
 
     * {
@@ -28,483 +24,460 @@
     }
 
     body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: var(--bg-page);
-      color: var(--text-primary);
-      min-height: 100vh;
+      background-color: var(--bg-outer);
+      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       display: flex;
       justify-content: center;
-      align-items: flex-start;
-      padding: 14px 12px 32px;
+      min-height: 100vh;
     }
 
-    .card-wrapper {
+    .card-container {
       width: 100%;
-      max-width: 430px;
-      background-color: var(--bg-page);
-      border-radius: 26px;
-      overflow: hidden;
+      max-width: 480px;
+      background-color: var(--bg-card);
+      min-height: 100vh;
+      position: relative;
+      padding-bottom: 32px;
     }
 
-    /* Hero Image Section */
-    .hero-section {
+    /* Hero / Foto superior */
+    .hero-wrapper {
       position: relative;
       width: 100%;
-      height: 465px;
-      border-radius: 24px;
+      height: 520px;
       overflow: hidden;
-      background-color: #162227;
+      background-color: #182023;
     }
 
-    .hero-section img {
+    .hero-photo {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: center 18%;
+      object-position: center top;
       display: block;
     }
 
-    .hero-overlay {
+    .hero-gradient {
       position: absolute;
       inset: 0;
       background: linear-gradient(
         to bottom,
-        rgba(7, 16, 19, 0.08) 0%,
-        rgba(7, 16, 19, 0.15) 45%,
-        rgba(7, 16, 19, 0.78) 78%,
-        rgba(7, 16, 19, 0.98) 100%
+        rgba(11, 17, 19, 0.08) 0%,
+        rgba(11, 17, 19, 0.25) 45%,
+        rgba(11, 17, 19, 0.88) 82%,
+        var(--bg-card) 100%
       );
       pointer-events: none;
     }
 
-    /* Language Switcher */
-    .lang-switch {
+    /* Selector de idioma EN / ES */
+    .lang-switcher {
       position: absolute;
       top: 14px;
       right: 14px;
-      z-index: 3;
+      z-index: 10;
       display: flex;
-      gap: 6px;
+      align-items: center;
+      background-color: rgba(24, 30, 33, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 999px;
+      padding: 3px;
+      backdrop-filter: blur(6px);
     }
 
     .lang-btn {
       border: none;
-      border-radius: 999px;
-      padding: 6px 12px;
-      font-size: 12px;
+      background: transparent;
+      color: #cfd8dc;
+      font-size: 11px;
       font-weight: 700;
+      letter-spacing: 0.4px;
+      padding: 4px 10px;
+      border-radius: 999px;
       cursor: pointer;
-      background-color: rgba(36, 44, 48, 0.88);
-      color: var(--text-primary);
       transition: background-color 0.2s ease, color 0.2s ease;
     }
 
     .lang-btn.active {
-      background-color: var(--accent-gold);
-      color: var(--accent-gold-text);
+      background-color: #555c60;
+      color: #ffffff;
     }
 
-    /* Name & Role pushed lower */
-    .hero-text {
+    /* Información principal encima del degradado */
+    .hero-info {
       position: absolute;
       left: 20px;
       right: 20px;
-      bottom: 14px;
-      z-index: 2;
+      bottom: 8px;
+      z-index: 5;
     }
 
-    .hero-name {
-      font-size: 38px;
-      line-height: 1.04;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      color: var(--white);
+    .name-heading {
+      font-size: 36px;
+      line-height: 1.05;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+      color: #ffffff;
       text-transform: uppercase;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
 
-    .hero-role {
-      font-size: 20px;
-      line-height: 1.25;
-      font-weight: 600;
+    .role-title {
+      font-size: 17px;
+      font-weight: 700;
       color: var(--accent-gold);
+      margin-bottom: 4px;
     }
 
-    /* Specialty Row */
+    .role-subtitle {
+      font-size: 13.5px;
+      line-height: 1.35;
+      color: #d6dfe2;
+      font-weight: 400;
+    }
+
+    /* Cuerpo inferior */
+    .content-body {
+      padding: 12px 20px 0;
+    }
+
+    /* Specialty / Icono + texto */
     .specialty-row {
       display: flex;
       align-items: center;
       gap: 14px;
-      padding: 18px 20px 14px;
+      margin-bottom: 22px;
     }
 
     .specialty-icon-box {
       width: 44px;
       height: 44px;
-      border-radius: 12px;
-      background-color: #13281e;
-      border: 1px solid rgba(98, 175, 114, 0.28);
+      min-width: 44px;
+      border-radius: 10px;
+      background-color: #16231c;
+      border: 1px solid #243b2e;
       display: flex;
       align-items: center;
       justify-content: center;
-      flex-shrink: 0;
-      color: #8fd174;
+      color: #d9c55b;
     }
 
     .specialty-text {
-      font-size: 17px;
+      font-size: 15px;
       line-height: 1.3;
       font-weight: 500;
-      color: var(--text-primary);
+      color: #eef3f5;
     }
 
-    /* Quick Action Buttons */
-    .actions-row {
+    /* Fila de 5 botones circulares */
+    .action-buttons {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 10px;
-      padding: 12px 16px 22px;
+      margin-bottom: 22px;
     }
 
-    .action-btn {
-      width: 56px;
-      height: 56px;
+    .circle-btn {
+      width: 52px;
+      height: 52px;
       border-radius: 50%;
-      background-color: var(--white);
-      color: #0b1417;
+      background-color: var(--btn-white);
+      color: var(--btn-icon);
       border: none;
-      display: inline-flex;
+      display: flex;
       align-items: center;
       justify-content: center;
       text-decoration: none;
       cursor: pointer;
       transition: transform 0.15s ease, opacity 0.15s ease;
-      flex-shrink: 0;
     }
 
-    .action-btn:hover {
+    .circle-btn:hover {
       transform: translateY(-2px);
-      opacity: 0.95;
+      opacity: 0.92;
     }
 
-    /* About Box */
-    .about-card {
-      margin: 0 14px 20px;
-      padding: 20px;
-      border-radius: 18px;
-      background-color: var(--bg-card);
-      border: 1px solid var(--border-subtle);
+    .circle-btn svg {
+      width: 22px;
+      height: 22px;
+      fill: currentColor;
     }
 
-    .about-title {
-      font-size: 18px;
+    /* Tarjeta About Me */
+    .info-box {
+      background-color: var(--bg-panel);
+      border: 1px solid var(--border-panel);
+      border-radius: 14px;
+      padding: 16px 18px;
+      margin-bottom: 22px;
+    }
+
+    .info-box-title {
+      font-size: 15px;
       font-weight: 700;
-      color: var(--white);
-      margin-bottom: 10px;
+      color: #ffffff;
+      margin-bottom: 8px;
     }
 
-    .about-desc {
-      font-size: 16px;
-      line-height: 1.48;
-      color: #cfd8dd;
+    .info-box-text {
+      font-size: 14px;
+      line-height: 1.45;
+      color: #d0d9dc;
     }
 
-    /* Contact Details List */
-    .contact-details {
-      padding: 0 20px 20px;
+    /* Líneas de contacto directo */
+    .contact-lines {
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 6px;
+      margin-bottom: 22px;
+      font-size: 14.5px;
+      color: #dce4e7;
     }
 
-    .contact-line {
-      font-size: 17px;
-      line-height: 1.45;
-      color: #cfd8dd;
-    }
-
-    .contact-line a {
-      color: #cfd8dd;
+    .contact-lines a {
+      color: #ffffff;
       text-decoration: none;
       font-weight: 500;
     }
 
-    .contact-line a:hover {
-      color: var(--accent-gold);
-    }
-
-    /* QR Box */
+    /* Caja Scan to Connect + QR */
     .qr-card {
-      margin: 0 14px;
-      padding: 18px 16px;
-      border-radius: 18px;
-      background-color: var(--bg-card);
-      border: 1px solid var(--border-subtle);
+      background-color: var(--bg-panel);
+      border: 1px solid var(--border-panel);
+      border-radius: 14px;
+      padding: 16px 18px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 14px;
     }
 
-    .qr-meta {
-      flex: 1;
-      min-width: 0;
-    }
-
     .qr-title {
-      font-size: 18px;
+      font-size: 15px;
       font-weight: 700;
-      color: var(--white);
-      margin-bottom: 6px;
+      color: #ffffff;
+      margin-bottom: 4px;
     }
 
     .qr-subtitle {
-      font-size: 15px;
-      line-height: 1.35;
-      color: var(--text-secondary);
+      font-size: 13px;
+      color: var(--text-muted);
     }
 
     .qr-box {
-      width: 112px;
-      height: 112px;
-      padding: 8px;
-      border-radius: 14px;
-      background-color: var(--white);
+      width: 84px;
+      height: 84px;
+      min-width: 84px;
+      background-color: #ffffff;
+      border-radius: 8px;
+      padding: 6px;
       display: flex;
       align-items: center;
       justify-content: center;
-      flex-shrink: 0;
     }
 
-    .qr-box canvas,
     .qr-box img {
-      width: 96px !important;
-      height: 96px !important;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
       display: block;
     }
 
-    .toast {
+    .toast-notice {
       position: fixed;
       bottom: 20px;
       left: 50%;
-      transform: translateX(-50%) translateY(20px);
-      background-color: var(--accent-gold);
-      color: var(--accent-gold-text);
-      font-size: 13px;
-      font-weight: 600;
-      padding: 10px 16px;
+      transform: translateX(-50%);
+      background-color: #223036;
+      color: #ffffff;
+      border: 1px solid #394d56;
+      padding: 8px 16px;
       border-radius: 999px;
+      font-size: 13px;
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.2s ease, transform 0.2s ease;
-      z-index: 99;
+      transition: opacity 0.25s ease;
+      z-index: 50;
     }
 
-    .toast.show {
+    .toast-notice.show {
       opacity: 1;
-      transform: translateX(-50%) translateY(0);
     }
   </style>
 </head>
 <body>
-  <main class="card-wrapper">
-    <!-- Cambia "foto.jpg" por el nombre exacto de tu imagen subida -->
-    <section class="hero-section">
-      <img src="foto.jpg" alt="Mostafa Zaky" />
-      <div class="hero-overlay"></div>
+  <main class="card-container">
+    <section class="hero-wrapper">
+      <!-- Sube tu archivo foto.jpg en la misma carpeta que index.html -->
+      <img src="foto.jpg" alt="Mostafa Zaky" class="hero-photo" />
+      <div class="hero-gradient"></div>
 
-      <div class="lang-switch" aria-label="Language switcher">
-        <button type="button" class="lang-btn active" data-lang="en" onclick="setLanguage('en')">EN</button>
-        <button type="button" class="lang-btn" data-lang="es" onclick="setLanguage('es')">ES</button>
+      <div class="lang-switcher" role="group" aria-label="Language switcher">
+        <button type="button" class="lang-btn active" id="btn-en" onclick="setLanguage('en')">EN</button>
+        <button type="button" class="lang-btn" id="btn-es" onclick="setLanguage('es')">ES</button>
       </div>
 
-      <div class="hero-text">
-        <h1 class="hero-name">MOSTAFA<br />ZAKY</h1>
-        <p class="hero-role" id="roleText">Civil Engineer</p>
+      <div class="hero-info">
+        <h1 class="name-heading">MOSTAFA<br>ZAKY</h1>
+        <p class="role-title" id="role-title">Civil Engineer</p>
+        <p class="role-subtitle" id="role-subtitle">Structural Engineering, Infrastructure &amp; Project Management</p>
       </div>
     </section>
 
-    <section class="specialty-row">
-      <div class="specialty-icon-box" aria-hidden="true">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <rect x="4" y="3" width="16" height="18" rx="2" />
-          <path d="M9 7h2" />
-          <path d="M13 7h2" />
-          <path d="M9 11h2" />
-          <path d="M13 11h2" />
-          <path d="M9 15h6" />
-          <path d="M12 21v-3" />
-        </svg>
+    <section class="content-body">
+      <div class="specialty-row">
+        <div class="specialty-icon-box" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="4" y="3" width="16" height="18" rx="2" />
+            <line x1="8" y1="7" x2="10" y2="7" />
+            <line x1="14" y1="7" x2="16" y2="7" />
+            <line x1="8" y1="11" x2="10" y2="11" />
+            <line x1="14" y1="11" x2="16" y2="11" />
+            <line x1="8" y1="15" x2="10" y2="15" />
+            <line x1="14" y1="15" x2="16" y2="15" />
+          </svg>
+        </div>
+        <p class="specialty-text" id="specialty-text">Civil Engineering &amp;<br>Structural Design</p>
       </div>
-      <p class="specialty-text" id="specialtyText">Civil Engineering &amp;<br />Structural Design</p>
-    </section>
 
-    <section class="actions-row" aria-label="Quick actions">
-      <!-- Llamada -->
-      <a class="action-btn" href="tel:+201096137972" aria-label="Call Mostafa Zaky">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
-          <path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.58a1 1 0 0 1-.24 1.01l-2.21 2.2z" />
-        </svg>
-      </a>
+      <div class="action-buttons">
+        <!-- Teléfono -->
+        <a class="circle-btn" href="tel:+201096137972" aria-label="Call phone">
+          <svg viewBox="0 0 24 24">
+            <path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1V20a1 1 0 01-1 1C10.61 21 3 13.39 3 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.46.57 3.58a1 1 0 01-.24 1.01l-2.2 2.2z" />
+          </svg>
+        </a>
 
-      <!-- Correo -->
-      <a class="action-btn" href="mailto:mostafazaky.eng@gmail.com" aria-label="Email Mostafa Zaky">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <rect x="3" y="5" width="18" height="14" rx="2" />
-          <path d="m3 7 9 6 9-6" />
-        </svg>
-      </a>
+        <!-- Correo -->
+        <a class="circle-btn" href="mailto:mostafazaky@example.com" aria-label="Send email">
+          <svg viewBox="0 0 24 24">
+            <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z" />
+          </svg>
+        </a>
 
-      <!-- WhatsApp -->
-      <a class="action-btn" href="https://wa.me/201096137972" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp Mostafa Zaky">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
-          <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.82 14.07c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.15.11-1.85-.11-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.27-5.06-4.47-.15-.2-1.21-1.61-1.21-3.07 0-1.46.76-2.18 1.03-2.48.27-.3.6-.37.8-.37h.57c.18 0 .43-.07.67.51.24.58.83 2.02.9 2.17.08.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.39-.45.52-.15.15-.3.31-.13.6.17.3.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.36 1.46.3.15.47.12.64-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.96.3.15.5.22.57.34.08.12.08.71-.16 1.39z" />
-        </svg>
-      </a>
+        <!-- WhatsApp -->
+        <a class="circle-btn" href="https://wa.me/201096137972" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
+          <svg viewBox="0 0 24 24">
+            <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.82 14.02c-.24.68-1.4 1.3-1.93 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.94-4.37-.15-.19-1.18-1.57-1.18-3s.75-2.23 1.02-2.53c.27-.3.59-.38.79-.38h.57c.18 0 .43-.07.67.51.24.59.83 2.03.9 2.18.08.15.13.32.02.52-.1.2-.15.32-.3.5-.15.18-.31.4-.45.54-.15.15-.31.31-.13.61.18.3.8 1.32 1.71 2.13 1.18 1.05 2.17 1.38 2.47 1.53.3.15.48.13.66-.08.18-.2.76-.88.96-1.18.2-.3.4-.25.67-.15.27.1 1.72.81 2.02.96.3.15.5.22.57.34.08.13.08.73-.16 1.41z" />
+          </svg>
+        </a>
 
-      <!-- Instagram -->
-      <a class="action-btn" href="https://instagram.com/mosccs" target="_blank" rel="noopener noreferrer" aria-label="Instagram @mosccs">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <rect x="3" y="3" width="18" height="18" rx="5" />
-          <circle cx="12" cy="12" r="4" />
-          <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
-        </svg>
-      </a>
+        <!-- Instagram -->
+        <a class="circle-btn" href="https://instagram.com/mosccs" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+          <svg viewBox="0 0 24 24">
+            <path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 01-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 017.8 2zm-.2 2A3.6 3.6 0 004 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 003.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6zm9.65 1.5a1.25 1.25 0 110 2.5 1.25 1.25 0 010-2.5zM12 7a5 5 0 110 10 5 5 0 010-10zm0 2a3 3 0 100 6 3 3 0 000-6z" />
+          </svg>
+        </a>
 
-      <!-- Compartir -->
-      <button type="button" class="action-btn" onclick="shareCard()" aria-label="Share card">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M12 15V3" />
-          <path d="m7 8 5-5 5 5" />
-          <path d="M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4" />
-        </svg>
-      </button>
-    </section>
-
-    <section class="about-card">
-      <h2 class="about-title" id="aboutTitle">About Me</h2>
-      <p class="about-desc" id="aboutDesc">
-        Civil engineer in structural design, site supervision, and infrastructure with technical precision.
-      </p>
-    </section>
-
-    <section class="contact-details">
-      <p class="contact-line">
-        Instagram: <a href="https://instagram.com/mosccs" target="_blank" rel="noopener noreferrer">@mosccs</a>
-      </p>
-      <p class="contact-line">
-        WhatsApp: <a href="https://wa.me/201096137972" target="_blank" rel="noopener noreferrer">+201096137972</a>
-      </p>
-    </section>
-
-    <section class="qr-card">
-      <div class="qr-meta">
-        <h2 class="qr-title" id="qrTitle">Scan to Connect</h2>
-        <p class="qr-subtitle" id="qrSubtitle">Digital Business Card · Mostafa Zaky</p>
+        <!-- Compartir -->
+        <button type="button" class="circle-btn" onclick="shareCard()" aria-label="Share card">
+          <svg viewBox="0 0 24 24">
+            <path d="M12 3l-4.5 4.5 1.41 1.41L11 6.83V16h2V6.83l2.09 2.08 1.41-1.41L12 3zM5 14v5c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2v-5h-2v5H7v-5H5z" />
+          </svg>
+        </button>
       </div>
-      <div class="qr-box" id="qrCode" aria-label="QR Code"></div>
+
+      <div class="info-box">
+        <h2 class="info-box-title" id="about-title">About Me</h2>
+        <p class="info-box-text" id="about-text">Civil engineer in structural design, site supervision, and infrastructure with technical precision.</p>
+      </div>
+
+      <div class="contact-lines">
+        <p>Instagram: <a href="https://instagram.com/mosccs" target="_blank" rel="noopener noreferrer">@mosccs</a></p>
+        <p>WhatsApp: <a href="https://wa.me/201096137972" target="_blank" rel="noopener noreferrer">+201096137972</a></p>
+      </div>
+
+      <div class="qr-card">
+        <div>
+          <h3 class="qr-title" id="qr-title">Scan to Connect</h3>
+          <p class="qr-subtitle" id="qr-subtitle">Digital Business Card · Mostafa Zaky</p>
+        </div>
+        <div class="qr-box">
+          <img
+            id="qr-image"
+            src="https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=https%3A%2F%2Fwa.me%2F201096137972"
+            alt="QR Code Mostafa Zaky"
+          />
+        </div>
+      </div>
     </section>
   </main>
 
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="toast-notice" id="toast-notice"></div>
 
   <script>
     const translations = {
       en: {
-        role: 'Civil Engineer',
-        specialty: 'Civil Engineering &<br />Structural Design',
-        aboutTitle: 'About Me',
-        aboutDesc: 'Civil engineer in structural design, site supervision, and infrastructure with technical precision.',
-        qrTitle: 'Scan to Connect',
-        qrSubtitle: 'Digital Business Card · Mostafa Zaky',
-        copied: 'Link copied to clipboard'
+        roleTitle: "Civil Engineer",
+        roleSubtitle: "Structural Engineering, Infrastructure & Project Management",
+        specialtyText: "Civil Engineering &<br>Structural Design",
+        aboutTitle: "About Me",
+        aboutText: "Civil engineer in structural design, site supervision, and infrastructure with technical precision.",
+        qrTitle: "Scan to Connect",
+        qrSubtitle: "Digital Business Card · Mostafa Zaky",
+        copiedText: "Link copied to clipboard"
       },
       es: {
-        role: 'Ingeniero Civil',
-        specialty: 'Ingeniería Civil y<br />Diseño Estructural',
-        aboutTitle: 'Sobre Mí',
-        aboutDesc: 'Ingeniero civil en diseño estructural, supervisión de obra e infraestructura con precisión técnica.',
-        qrTitle: 'Escanear para Conectar',
-        qrSubtitle: 'Tarjeta Digital · Mostafa Zaky',
-        copied: 'Enlace copiado al portapapeles'
+        roleTitle: "Ingeniero Civil",
+        roleSubtitle: "Ingeniería Estructural, Infraestructura y Gestión de Proyectos",
+        specialtyText: "Ingeniería Civil y<br>Diseño Estructural",
+        aboutTitle: "Sobre Mí",
+        aboutText: "Ingeniero civil en diseño estructural, supervisión de obra e infraestructura con precisión técnica.",
+        qrTitle: "Escanea para Conectar",
+        qrSubtitle: "Tarjeta Digital · Mostafa Zaky",
+        copiedText: "Enlace copiado al portapapeles"
       }
     };
 
-    function setLanguage(lang) {
-      const t = translations[lang] || translations.en;
-      document.documentElement.lang = lang;
-      document.getElementById('roleText').innerHTML = t.role;
-      document.getElementById('specialtyText').innerHTML = t.specialty;
-      document.getElementById('aboutTitle').textContent = t.aboutTitle;
-      document.getElementById('aboutDesc').textContent = t.aboutDesc;
-      document.getElementById('qrTitle').textContent = t.qrTitle;
-      document.getElementById('qrSubtitle').textContent = t.qrSubtitle;
+    let currentLang = "en";
 
-      document.querySelectorAll('.lang-btn').forEach((btn) => {
-        btn.classList.toggle('active', btn.dataset.lang === lang);
-      });
+    function setLanguage(lang) {
+      currentLang = lang;
+      const t = translations[lang];
+
+      document.getElementById("btn-en").classList.toggle("active", lang === "en");
+      document.getElementById("btn-es").classList.toggle("active", lang === "es");
+
+      document.getElementById("role-title").textContent = t.roleTitle;
+      document.getElementById("role-subtitle").textContent = t.roleSubtitle;
+      document.getElementById("specialty-text").innerHTML = t.specialtyText;
+      document.getElementById("about-title").textContent = t.aboutTitle;
+      document.getElementById("about-text").textContent = t.aboutText;
+      document.getElementById("qr-title").textContent = t.qrTitle;
+      document.getElementById("qr-subtitle").textContent = t.qrSubtitle;
     }
 
     function showToast(message) {
-      const toast = document.getElementById('toast');
+      const toast = document.getElementById("toast-notice");
       toast.textContent = message;
-      toast.classList.add('show');
-      clearTimeout(window.__toastTimer);
-      window.__toastTimer = setTimeout(() => {
-        toast.classList.remove('show');
-      }, 2200);
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 2200);
     }
 
     async function shareCard() {
-      const shareUrl = window.location.href.startsWith('http')
-        ? window.location.href
-        : 'https://serviciochat.github.io';
+      const shareData = {
+        title: "Mostafa Zaky — Digital Business Card",
+        text: "Mostafa Zaky — Civil Engineer | WhatsApp: +201096137972",
+        url: window.location.href
+      };
 
       if (navigator.share) {
         try {
-          await navigator.share({
-            title: 'Mostafa Zaky — Civil Engineer',
-            text: 'Mostafa Zaky · Civil Engineering & Structural Design',
-            url: shareUrl
-          });
+          await navigator.share(shareData);
           return;
-        } catch (err) {
-          if (err && err.name === 'AbortError') return;
-        }
+        } catch (_) {}
       }
 
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        await navigator.clipboard.writeText(shareUrl);
+      if (navigator.clipboard && window.location.href) {
+        try {
+          await navigator.clipboard.writeText(window.location.href);
+          showToast(translations[currentLang].copiedText);
+        } catch (_) {}
       }
-      const currentLang = document.documentElement.lang || 'en';
-      showToast(translations[currentLang].copied);
     }
-
-    window.addEventListener('DOMContentLoaded', () => {
-      const qrContainer = document.getElementById('qrCode');
-      const targetUrl = window.location.href.startsWith('http')
-        ? window.location.href
-        : 'https://serviciochat.github.io/?card=mostafa-zaky-v2';
-
-      function renderQR() {
-        if (!window.QRCode) {
-          setTimeout(renderQR, 100);
-          return;
-        }
-        qrContainer.innerHTML = '';
-        new QRCode(qrContainer, {
-          text: targetUrl,
-          width: 96,
-          height: 96,
-          colorDark: '#0b1417',
-          colorLight: '#ffffff',
-          correctLevel: QRCode.CorrectLevel.M
-        });
-      }
-
-      renderQR();
-    });
   </script>
 </body>
 </html>
