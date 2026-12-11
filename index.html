@@ -12,7 +12,6 @@
     :root {
       --bg-page: #071013;
       --bg-card: #0c171b;
-      --bg-surface: #122026;
       --border-subtle: rgba(255, 255, 255, 0.08);
       --text-primary: #f5f7f8;
       --text-secondary: #a8b5bc;
@@ -31,27 +30,27 @@
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       background-color: var(--bg-page);
       color: var(--text-primary);
-      min-height: 100vh;
+      min-height: 100dvh;
       display: flex;
       justify-content: center;
-      align-items: flex-start;
-      padding: 14px 12px 32px;
+      align-items: center;
+      padding: 6px 10px;
     }
 
     .card-wrapper {
       width: 100%;
-      max-width: 430px;
+      max-width: 420px;
       background-color: var(--bg-page);
-      border-radius: 26px;
+      border-radius: 20px;
       overflow: hidden;
     }
 
-    /* Hero Image Section */
+    /* Hero Image Section compacta */
     .hero-section {
       position: relative;
       width: 100%;
-      height: 465px;
-      border-radius: 24px;
+      height: 235px;
+      border-radius: 18px;
       overflow: hidden;
       background-color: #162227;
     }
@@ -70,9 +69,9 @@
       background: linear-gradient(
         to bottom,
         rgba(7, 16, 19, 0.08) 0%,
-        rgba(7, 16, 19, 0.15) 45%,
-        rgba(7, 16, 19, 0.78) 78%,
-        rgba(7, 16, 19, 0.98) 100%
+        rgba(7, 16, 19, 0.18) 40%,
+        rgba(7, 16, 19, 0.82) 76%,
+        rgba(7, 16, 19, 0.99) 100%
       );
       pointer-events: none;
     }
@@ -80,18 +79,18 @@
     /* Language Switcher */
     .lang-switch {
       position: absolute;
-      top: 14px;
-      right: 14px;
+      top: 10px;
+      right: 10px;
       z-index: 3;
       display: flex;
-      gap: 6px;
+      gap: 5px;
     }
 
     .lang-btn {
       border: none;
       border-radius: 999px;
-      padding: 6px 12px;
-      font-size: 12px;
+      padding: 4px 10px;
+      font-size: 11px;
       font-weight: 700;
       cursor: pointer;
       background-color: rgba(36, 44, 48, 0.88);
@@ -107,25 +106,25 @@
     /* Name & Role pushed lower */
     .hero-text {
       position: absolute;
-      left: 20px;
-      right: 20px;
-      bottom: 14px;
+      left: 14px;
+      right: 14px;
+      bottom: 6px;
       z-index: 2;
     }
 
     .hero-name {
-      font-size: 38px;
-      line-height: 1.04;
+      font-size: 25px;
+      line-height: 1.03;
       font-weight: 700;
       letter-spacing: -0.02em;
       color: var(--white);
       text-transform: uppercase;
-      margin-bottom: 10px;
+      margin-bottom: 4px;
     }
 
     .hero-role {
-      font-size: 20px;
-      line-height: 1.25;
+      font-size: 14px;
+      line-height: 1.2;
       font-weight: 600;
       color: var(--accent-gold);
     }
@@ -134,14 +133,14 @@
     .specialty-row {
       display: flex;
       align-items: center;
-      gap: 14px;
-      padding: 18px 20px 14px;
+      gap: 10px;
+      padding: 9px 14px 7px;
     }
 
     .specialty-icon-box {
-      width: 44px;
-      height: 44px;
-      border-radius: 12px;
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
       background-color: #13281e;
       border: 1px solid rgba(98, 175, 114, 0.28);
       display: flex;
@@ -152,8 +151,8 @@
     }
 
     .specialty-text {
-      font-size: 17px;
-      line-height: 1.3;
+      font-size: 13px;
+      line-height: 1.22;
       font-weight: 500;
       color: var(--text-primary);
     }
@@ -163,13 +162,13 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
-      padding: 12px 16px 22px;
+      gap: 8px;
+      padding: 4px 14px 10px;
     }
 
     .action-btn {
-      width: 56px;
-      height: 56px;
+      width: 42px;
+      height: 42px;
       border-radius: 50%;
       background-color: var(--white);
       color: #0b1417;
@@ -184,43 +183,43 @@
     }
 
     .action-btn:hover {
-      transform: translateY(-2px);
+      transform: translateY(-1px);
       opacity: 0.95;
     }
 
     /* About Box */
     .about-card {
-      margin: 0 14px 20px;
-      padding: 20px;
-      border-radius: 18px;
+      margin: 0 10px 9px;
+      padding: 11px 13px;
+      border-radius: 14px;
       background-color: var(--bg-card);
       border: 1px solid var(--border-subtle);
     }
 
     .about-title {
-      font-size: 18px;
+      font-size: 14px;
       font-weight: 700;
       color: var(--white);
-      margin-bottom: 10px;
+      margin-bottom: 4px;
     }
 
     .about-desc {
-      font-size: 16px;
-      line-height: 1.48;
+      font-size: 12.5px;
+      line-height: 1.35;
       color: #cfd8dd;
     }
 
     /* Contact Details List */
     .contact-details {
-      padding: 0 20px 20px;
+      padding: 0 14px 9px;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 3px;
     }
 
     .contact-line {
-      font-size: 17px;
-      line-height: 1.45;
+      font-size: 13px;
+      line-height: 1.3;
       color: #cfd8dd;
     }
 
@@ -236,15 +235,15 @@
 
     /* QR Box */
     .qr-card {
-      margin: 0 14px;
-      padding: 18px 16px;
-      border-radius: 18px;
+      margin: 0 10px 4px;
+      padding: 10px 12px;
+      border-radius: 14px;
       background-color: var(--bg-card);
       border: 1px solid var(--border-subtle);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
+      gap: 10px;
     }
 
     .qr-meta {
@@ -253,23 +252,23 @@
     }
 
     .qr-title {
-      font-size: 18px;
+      font-size: 14px;
       font-weight: 700;
       color: var(--white);
-      margin-bottom: 6px;
+      margin-bottom: 3px;
     }
 
     .qr-subtitle {
-      font-size: 15px;
-      line-height: 1.35;
+      font-size: 12px;
+      line-height: 1.25;
       color: var(--text-secondary);
     }
 
     .qr-box {
-      width: 112px;
-      height: 112px;
-      padding: 8px;
-      border-radius: 14px;
+      width: 78px;
+      height: 78px;
+      padding: 5px;
+      border-radius: 10px;
       background-color: var(--white);
       display: flex;
       align-items: center;
@@ -279,21 +278,21 @@
 
     .qr-box canvas,
     .qr-box img {
-      width: 96px !important;
-      height: 96px !important;
+      width: 68px !important;
+      height: 68px !important;
       display: block;
     }
 
     .toast {
       position: fixed;
-      bottom: 20px;
+      bottom: 14px;
       left: 50%;
       transform: translateX(-50%) translateY(20px);
       background-color: var(--accent-gold);
       color: var(--accent-gold-text);
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 600;
-      padding: 10px 16px;
+      padding: 8px 14px;
       border-radius: 999px;
       opacity: 0;
       pointer-events: none;
@@ -327,7 +326,7 @@
 
     <section class="specialty-row">
       <div class="specialty-icon-box" aria-hidden="true">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <rect x="4" y="3" width="16" height="18" rx="2" />
           <path d="M9 7h2" />
           <path d="M13 7h2" />
@@ -343,14 +342,14 @@
     <section class="actions-row" aria-label="Quick actions">
       <!-- Llamada -->
       <a class="action-btn" href="tel:+201096137972" aria-label="Call Mostafa Zaky">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
           <path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.58a1 1 0 0 1-.24 1.01l-2.21 2.2z" />
         </svg>
       </a>
 
       <!-- Correo -->
       <a class="action-btn" href="mailto:mostafazaky.eng@gmail.com" aria-label="Email Mostafa Zaky">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <rect x="3" y="5" width="18" height="14" rx="2" />
           <path d="m3 7 9 6 9-6" />
         </svg>
@@ -358,14 +357,14 @@
 
       <!-- WhatsApp -->
       <a class="action-btn" href="https://wa.me/201096137972" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp Mostafa Zaky">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor">
           <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.82 14.07c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.15.11-1.85-.11-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.27-5.06-4.47-.15-.2-1.21-1.61-1.21-3.07 0-1.46.76-2.18 1.03-2.48.27-.3.6-.37.8-.37h.57c.18 0 .43-.07.67.51.24.58.83 2.02.9 2.17.08.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.39-.45.52-.15.15-.3.31-.13.6.17.3.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.36 1.46.3.15.47.12.64-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.96.3.15.5.22.57.34.08.12.08.71-.16 1.39z" />
         </svg>
       </a>
 
       <!-- Instagram -->
       <a class="action-btn" href="https://instagram.com/mosccs" target="_blank" rel="noopener noreferrer" aria-label="Instagram @mosccs">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <rect x="3" y="3" width="18" height="18" rx="5" />
           <circle cx="12" cy="12" r="4" />
           <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
@@ -374,7 +373,7 @@
 
       <!-- Compartir -->
       <button type="button" class="action-btn" onclick="shareCard()" aria-label="Share card">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M12 15V3" />
           <path d="m7 8 5-5 5 5" />
           <path d="M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4" />
@@ -413,7 +412,7 @@
     const translations = {
       en: {
         role: 'Civil Engineer',
-        specialty: 'Civil Engineering &<br />Structural Design',
+        specialty: 'Civil Engineering &amp;<br />Structural Design',
         aboutTitle: 'About Me',
         aboutDesc: 'Civil engineer in structural design, site supervision, and infrastructure with technical precision.',
         qrTitle: 'Scan to Connect',
@@ -495,8 +494,8 @@
         qrContainer.innerHTML = '';
         new QRCode(qrContainer, {
           text: targetUrl,
-          width: 96,
-          height: 96,
+          width: 68,
+          height: 68,
           colorDark: '#0b1417',
           colorLight: '#ffffff',
           correctLevel: QRCode.CorrectLevel.M
