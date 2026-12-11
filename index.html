@@ -1,509 +1,1052 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mostafa Zaky — Digital Business Card</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
+  <title>Norbidata — Tarjeta Digital</title>
   <style>
     :root {
-      --bg-page: #071013;
-      --bg-card: #0c171b;
-      --border-subtle: rgba(255, 255, 255, 0.08);
-      --text-primary: #f5f7f8;
-      --text-secondary: #a8b5bc;
-      --accent-gold: #f2b705;
-      --accent-gold-text: #111417;
-      --white: #ffffff;
+      --bg-page: #050a0c;
+      --bg-card: #0c1417;
+      --bg-elevated: #142024;
+      --border: #233338;
+      --accent-yellow: #eab308;
+      --accent-green: #166534;
+      --accent-green-bright: #22c55e;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
     }
 
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
 
     body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: var(--bg-page);
-      color: var(--text-primary);
+      background: var(--bg-page);
+      color: var(--text-main);
       min-height: 100vh;
       display: flex;
       justify-content: center;
-      align-items: flex-start;
-      padding: 14px 12px 32px;
+      padding: 0 0 96px;
     }
 
-    .card-wrapper {
-      width: 100%;
-      max-width: 430px;
-      background-color: var(--bg-page);
-      border-radius: 26px;
-      overflow: hidden;
-    }
-
-    /* Hero Image Section con proporción amplia original */
-    .hero-section {
+    .card {
       position: relative;
       width: 100%;
-      height: 465px;
-      border-radius: 24px;
-      overflow: hidden;
-      background-color: #162227;
+      max-width: 430px;
+      background: var(--bg-card);
+      min-height: 100vh;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.85);
+      overflow-x: hidden;
     }
 
-    .hero-section img {
+    /* Hero header with full-bleed banner & dark overlay */
+    .hero {
+      position: relative;
       width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center 18%;
-      display: block;
-    }
-
-    .hero-overlay {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(
-        to bottom,
-        rgba(7, 16, 19, 0.08) 0%,
-        rgba(7, 16, 19, 0.15) 45%,
-        rgba(7, 16, 19, 0.78) 78%,
-        rgba(7, 16, 19, 0.98) 100%
-      );
-      pointer-events: none;
-    }
-
-    /* Language Switcher */
-    .lang-switch {
-      position: absolute;
-      top: 14px;
-      right: 14px;
-      z-index: 3;
+      min-height: 350px;
+      background:
+        linear-gradient(180deg, rgba(8, 15, 18, 0.35) 0%, rgba(8, 15, 18, 0.72) 55%, rgba(12, 20, 23, 0.98) 100%),
+        linear-gradient(135deg, #16323d 0%, #0d1d24 55%, #1a2c33 100%);
       display: flex;
-      gap: 6px;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 18px 20px 22px;
     }
 
-    .lang-btn {
-      border: none;
-      border-radius: 999px;
-      padding: 6px 12px;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-      background-color: rgba(36, 44, 48, 0.88);
-      color: var(--text-primary);
-      transition: background-color 0.2s ease, color 0.2s ease;
-    }
-
-    .lang-btn.active {
-      background-color: var(--accent-gold);
-      color: var(--accent-gold-text);
-    }
-
-    /* Name & Role desplazados más abajo */
-    .hero-text {
-      position: absolute;
-      left: 20px;
-      right: 20px;
-      bottom: 12px;
+    .hero-top {
+      display: flex;
+      justify-content: flex-end;
       z-index: 2;
     }
 
-    .hero-name {
-      font-size: 38px;
-      line-height: 1.04;
+    .lang-switch {
+      display: inline-flex;
+      gap: 6px;
+      background: rgba(10, 17, 20, 0.7);
+      padding: 4px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(6px);
+    }
+
+    .lang-btn {
+      background: transparent;
+      color: var(--text-main);
+      border: none;
+      border-radius: 999px;
+      padding: 4px 11px;
+      font-size: 11.5px;
       font-weight: 700;
-      letter-spacing: -0.02em;
-      color: var(--white);
+      cursor: pointer;
+    }
+
+    .lang-btn.active {
+      background: var(--accent-yellow);
+      color: #0b0f12;
+    }
+
+    .hero-content {
+      z-index: 2;
+      margin-top: 70px;
+    }
+
+    .hero-title {
+      font-size: 34px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      line-height: 1.05;
+      color: #ffffff;
       text-transform: uppercase;
       margin-bottom: 10px;
     }
 
     .hero-role {
-      font-size: 20px;
-      line-height: 1.25;
-      font-weight: 600;
-      color: var(--accent-gold);
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--accent-yellow);
+      margin-bottom: 6px;
     }
 
-    /* Specialty Row */
+    .hero-sub {
+      font-size: 14px;
+      color: #cbd5e1;
+      line-height: 1.4;
+      max-width: 95%;
+    }
+
+    .card-body {
+      padding: 16px 20px 24px;
+    }
+
+    /* Specialty / Brand strip */
     .specialty-row {
       display: flex;
       align-items: center;
       gap: 14px;
-      padding: 18px 20px 14px;
+      margin-bottom: 22px;
     }
 
-    .specialty-icon-box {
-      width: 44px;
-      height: 44px;
+    .brand-mark {
+      width: 48px;
+      height: 48px;
+      flex-shrink: 0;
       border-radius: 12px;
-      background-color: #13281e;
-      border: 1px solid rgba(98, 175, 114, 0.28);
+      background: #0b2419;
+      border: 1px solid #1d4ed8;
+      border-color: rgba(74, 222, 128, 0.35);
+      color: #4ade80;
       display: flex;
       align-items: center;
       justify-content: center;
-      flex-shrink: 0;
-      color: #8fd174;
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
     }
 
     .specialty-text {
-      font-size: 17px;
-      line-height: 1.3;
-      font-weight: 500;
-      color: var(--text-primary);
+      font-size: 15px;
+      font-weight: 600;
+      color: #e2e8f0;
+      line-height: 1.35;
     }
 
-    /* Quick Action Buttons */
-    .actions-row {
+    /* Circular icon action bar */
+    .icon-bar {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
-      padding: 12px 16px 22px;
+      gap: 8px;
+      margin-bottom: 24px;
     }
 
-    .action-btn {
-      width: 56px;
-      height: 56px;
+    .circle-btn {
+      width: 52px;
+      height: 52px;
       border-radius: 50%;
-      background-color: var(--white);
-      color: #0b1417;
+      background: #ffffff;
+      color: #0b1215;
       border: none;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       text-decoration: none;
       cursor: pointer;
-      transition: transform 0.15s ease, opacity 0.15s ease;
-      flex-shrink: 0;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+      transition: transform 0.15s ease;
     }
 
-    .action-btn:hover {
-      transform: translateY(-2px);
-      opacity: 0.95;
+    .circle-btn:active {
+      transform: scale(0.95);
     }
 
-    /* About Box */
-    .about-card {
-      margin: 0 14px 20px;
-      padding: 20px;
-      border-radius: 18px;
-      background-color: var(--bg-card);
-      border: 1px solid var(--border-subtle);
+    /* About / Info box */
+    .info-box {
+      background: rgba(20, 32, 36, 0.72);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px 18px;
+      margin-bottom: 18px;
     }
 
-    .about-title {
-      font-size: 18px;
-      font-weight: 700;
-      color: var(--white);
-      margin-bottom: 10px;
-    }
-
-    .about-desc {
+    .info-box h2 {
       font-size: 16px;
-      line-height: 1.48;
-      color: #cfd8dd;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 8px;
     }
 
-    /* Contact Details List */
-    .contact-details {
-      padding: 0 20px 20px;
+    .info-box p {
+      font-size: 14px;
+      color: #cbd5e1;
+      line-height: 1.5;
+    }
+
+    /* Direct links lines */
+    .direct-lines {
       display: flex;
       flex-direction: column;
       gap: 8px;
+      margin-bottom: 18px;
+      padding: 0 4px;
+      font-size: 14px;
     }
 
-    .contact-line {
-      font-size: 17px;
-      line-height: 1.45;
-      color: #cfd8dd;
-    }
-
-    .contact-line a {
-      color: #cfd8dd;
+    .direct-line {
+      color: #cbd5e1;
       text-decoration: none;
-      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 6px;
     }
 
-    .contact-line a:hover {
-      color: var(--accent-gold);
+    .direct-line strong {
+      color: #ffffff;
+      font-weight: 600;
     }
 
-    /* QR Box */
+    .direct-line .highlight {
+      color: #4ade80;
+      font-weight: 600;
+    }
+
+    /* Scan / QR card */
     .qr-card {
-      margin: 0 14px;
-      padding: 18px 16px;
-      border-radius: 18px;
-      background-color: var(--bg-card);
-      border: 1px solid var(--border-subtle);
+      background: rgba(20, 32, 36, 0.72);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
+      gap: 12px;
+      cursor: pointer;
+      margin-bottom: 18px;
     }
 
-    .qr-meta {
-      flex: 1;
-      min-width: 0;
-    }
-
-    .qr-title {
-      font-size: 18px;
+    .qr-card-text h3 {
+      font-size: 16px;
       font-weight: 700;
-      color: var(--white);
-      margin-bottom: 6px;
+      color: #ffffff;
+      margin-bottom: 4px;
     }
 
-    .qr-subtitle {
-      font-size: 15px;
-      line-height: 1.35;
-      color: var(--text-secondary);
+    .qr-card-text p {
+      font-size: 13px;
+      color: var(--text-muted);
     }
 
-    .qr-box {
-      width: 112px;
-      height: 112px;
-      padding: 8px;
-      border-radius: 14px;
-      background-color: var(--white);
-      display: flex;
-      align-items: center;
-      justify-content: center;
+    .qr-thumb-wrap {
+      background: #ffffff;
+      padding: 6px;
+      border-radius: 10px;
       flex-shrink: 0;
     }
 
-    .qr-box canvas,
-    .qr-box img {
-      width: 96px !important;
-      height: 96px !important;
+    .qr-thumb-wrap img {
+      width: 78px;
+      height: 78px;
       display: block;
     }
 
+    .footer {
+      text-align: center;
+      font-size: 11.5px;
+      color: #64748b;
+      padding-top: 8px;
+    }
+
+    /* Toast */
     .toast {
       position: fixed;
-      bottom: 20px;
+      top: 16px;
       left: 50%;
-      transform: translateX(-50%) translateY(20px);
-      background-color: var(--accent-gold);
-      color: var(--accent-gold-text);
-      font-size: 13px;
-      font-weight: 600;
+      transform: translateX(-50%) translateY(-20px);
+      background: var(--bg-elevated);
+      color: var(--text-main);
+      border: 1px solid var(--accent-yellow);
       padding: 10px 16px;
-      border-radius: 999px;
+      border-radius: 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6);
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.2s ease, transform 0.2s ease;
-      z-index: 99;
+      z-index: 90;
+      max-width: 90vw;
+      text-align: center;
     }
 
     .toast.show {
       opacity: 1;
       transform: translateX(-50%) translateY(0);
     }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 8, 12, 0.84);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 60;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 22px;
+      max-width: 340px;
+      width: 100%;
+      text-align: center;
+    }
+
+    .modal h3 {
+      font-size: 16px;
+      margin-bottom: 6px;
+    }
+
+    .modal p {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .contact-box {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      text-align: left;
+      font-size: 12.5px;
+      margin-bottom: 12px;
+      line-height: 1.65;
+    }
+
+    .save-card-panel {
+      display: none;
+      background: rgba(234, 179, 8, 0.1);
+      border: 1px solid rgba(234, 179, 8, 0.45);
+      border-radius: 14px;
+      padding: 12px;
+      text-align: left;
+      font-size: 12.5px;
+      margin-bottom: 12px;
+      line-height: 1.6;
+    }
+
+    .save-card-panel.open {
+      display: block;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 12px;
+      padding: 11px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background: var(--accent-yellow);
+      color: #0b0f12;
+    }
+
+    .btn-secondary {
+      background: var(--bg-elevated);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+    }
+
+    .modal-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .qr-box {
+      background: #fff;
+      padding: 12px;
+      border-radius: 14px;
+      display: inline-block;
+      margin-bottom: 14px;
+    }
+
+    .qr-box img {
+      width: 180px;
+      height: 180px;
+      display: block;
+    }
+
+    /* Floating Assistant */
+    .chat-fab {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      background: var(--accent-yellow);
+      color: #0b0f12;
+      border: none;
+      border-radius: 999px;
+      padding: 12px 16px;
+      font-size: 13px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.55);
+      cursor: pointer;
+      z-index: 45;
+    }
+
+    .chat-window {
+      position: fixed;
+      bottom: 74px;
+      right: 16px;
+      width: calc(100% - 32px);
+      max-width: 365px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.85);
+      display: none;
+      flex-direction: column;
+      overflow: hidden;
+      z-index: 50;
+    }
+
+    .chat-window.open {
+      display: flex;
+    }
+
+    .chat-header {
+      background: var(--bg-elevated);
+      padding: 13px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .chat-header-title {
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .chat-header-sub {
+      font-size: 11px;
+      color: var(--accent-yellow);
+    }
+
+    .chat-close {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: 22px;
+      cursor: pointer;
+      line-height: 1;
+      padding: 2px 6px;
+    }
+
+    .chat-body {
+      padding: 14px;
+      max-height: 225px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 13px;
+    }
+
+    .msg {
+      padding: 10px 12px;
+      border-radius: 14px;
+      max-width: 88%;
+      line-height: 1.42;
+      white-space: pre-line;
+    }
+
+    .msg-bot {
+      background: var(--bg-elevated);
+      color: var(--text-main);
+      align-self: flex-start;
+      border-bottom-left-radius: 4px;
+    }
+
+    .msg-user {
+      background: var(--accent-yellow);
+      color: #0b0f12;
+      font-weight: 600;
+      align-self: flex-end;
+      border-bottom-right-radius: 4px;
+    }
+
+    .quick-questions {
+      padding: 10px 12px 6px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      border-top: 1px solid var(--border);
+      background: rgba(10, 17, 20, 0.65);
+    }
+
+    .chip {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      color: #e2e8f0;
+      font-size: 11.5px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .chip:hover {
+      border-color: var(--accent-yellow);
+      color: var(--accent-yellow);
+    }
+
+    .chat-footer {
+      padding: 10px 12px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      background: var(--bg-card);
+    }
+
+    .input-row {
+      display: flex;
+      gap: 6px;
+    }
+
+    .input-row input {
+      flex: 1;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 12px;
+      color: var(--text-main);
+      font-size: 12.5px;
+      outline: none;
+    }
+
+    .send-btn {
+      background: var(--accent-yellow);
+      color: #0b0f12;
+      border: none;
+      border-radius: 10px;
+      padding: 0 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .wa-direct-btn {
+      width: 100%;
+      background: var(--accent-yellow);
+      color: #0b0f12;
+      border: none;
+      border-radius: 10px;
+      padding: 9px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
   </style>
 </head>
 <body>
-  <main class="card-wrapper">
-    <!-- Cambia "foto.jpg" por el nombre exacto de tu imagen subida -->
-    <section class="hero-section">
-      <img src="foto.jpg" alt="Mostafa Zaky" />
-      <div class="hero-overlay"></div>
 
-      <div class="lang-switch" aria-label="Language switcher">
-        <button type="button" class="lang-btn active" data-lang="en" onclick="setLanguage('en')">EN</button>
-        <button type="button" class="lang-btn" data-lang="es" onclick="setLanguage('es')">ES</button>
+  <div class="toast" id="toastBox" role="status" aria-live="polite"></div>
+
+  <main class="card">
+    <section class="hero">
+      <div class="hero-top">
+        <div class="lang-switch" aria-label="Language selector">
+          <button type="button" class="lang-btn" id="btnEN" onclick="setLanguage('en')">EN</button>
+          <button type="button" class="lang-btn active" id="btnES" onclick="setLanguage('es')">ES</button>
+        </div>
       </div>
 
-      <div class="hero-text">
-        <h1 class="hero-name">MOSTAFA<br />ZAKY</h1>
-        <p class="hero-role" id="roleText">Civil Engineer</p>
+      <div class="hero-content">
+        <h1 class="hero-title">NORBIDATA</h1>
+        <div class="hero-role" id="heroRole">Soluciones Digitales</div>
+        <p class="hero-sub" id="heroSub">Sistemas de Gestión, Chatbots, Web y Tarjetas Digitales</p>
       </div>
     </section>
 
-    <section class="specialty-row">
-      <div class="specialty-icon-box" aria-hidden="true">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <rect x="4" y="3" width="16" height="18" rx="2" />
-          <path d="M9 7h2" />
-          <path d="M13 7h2" />
-          <path d="M9 11h2" />
-          <path d="M13 11h2" />
-          <path d="M9 15h6" />
-          <path d="M12 21v-3" />
-        </svg>
+    <div class="card-body">
+      <div class="specialty-row">
+        <div class="brand-mark">ND</div>
+        <div class="specialty-text" id="specialtyText">Sistemas de Gestión &amp;<br />Soluciones Digitales</div>
       </div>
-      <p class="specialty-text" id="specialtyText">Civil Engineering &amp;<br />Structural Design</p>
-    </section>
 
-    <section class="actions-row" aria-label="Quick actions">
-      <!-- Llamada -->
-      <a class="action-btn" href="tel:+201096137972" aria-label="Call Mostafa Zaky">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
-          <path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.58a1 1 0 0 1-.24 1.01l-2.21 2.2z" />
-        </svg>
-      </a>
+      <div class="icon-bar" aria-label="Acciones rápidas">
+        <button type="button" class="circle-btn" onclick="openContactModal()" title="Datos / Teléfono" aria-label="Datos / Teléfono">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.58a1 1 0 0 1-.24 1.01l-2.21 2.2z"/>
+          </svg>
+        </button>
 
-      <!-- Correo -->
-      <a class="action-btn" href="mailto:mostafazaky.eng@gmail.com" aria-label="Email Mostafa Zaky">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <rect x="3" y="5" width="18" height="14" rx="2" />
-          <path d="m3 7 9 6 9-6" />
-        </svg>
-      </a>
+        <a class="circle-btn" id="webCircleBtn" href="https://webpage.norbidatasolucion.workers.dev/" target="_blank" rel="noopener noreferrer" title="Sitio Web" aria-label="Sitio Web">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="2" y1="12" x2="22" y2="12"></line>
+            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+          </svg>
+        </a>
 
-      <!-- WhatsApp -->
-      <a class="action-btn" href="https://wa.me/201096137972" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp Mostafa Zaky">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
-          <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.82 14.07c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.15.11-1.85-.11-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.27-5.06-4.47-.15-.2-1.21-1.61-1.21-3.07 0-1.46.76-2.18 1.03-2.48.27-.3.6-.37.8-.37h.57c.18 0 .43-.07.67.51.24.58.83 2.02.9 2.17.08.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.39-.45.52-.15.15-.3.31-.13.6.17.3.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.36 1.46.3.15.47.12.64-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.96.3.15.5.22.57.34.08.12.08.71-.16 1.39z" />
-        </svg>
-      </a>
+        <a class="circle-btn" id="waCircleBtn" href="https://wa.me/201096137972?text=Hola%20Norbidata%2C%20me%20gustar%C3%ADa%20recibir%20informaci%C3%B3n." target="_blank" rel="noopener noreferrer" title="WhatsApp" aria-label="WhatsApp">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.82 14.02c-.24.68-1.42 1.3-1.95 1.38-.5.08-1.14.11-1.84-.11-.42-.14-.97-.32-1.67-.62-2.94-1.27-4.86-4.23-5.01-4.43-.15-.2-1.2-1.6-1.2-3.05s.76-2.16 1.03-2.46c.27-.3.59-.37.79-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.24.59.83 2.03.9 2.18.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.39-.45.52-.15.15-.3.31-.13.6.17.3.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.36 1.46.3.15.47.12.64-.07.17-.2.74-.86.94-1.15.2-.3.4-.25.67-.15.27.1 1.72.81 2.02.96.3.15.5.22.57.35.07.12.07.72-.17 1.4z"/>
+          </svg>
+        </a>
 
-      <!-- Instagram -->
-      <a class="action-btn" href="https://instagram.com/mosccs" target="_blank" rel="noopener noreferrer" aria-label="Instagram @mosccs">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <rect x="3" y="3" width="18" height="18" rx="5" />
-          <circle cx="12" cy="12" r="4" />
-          <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
-        </svg>
-      </a>
+        <a class="circle-btn" id="igCircleBtn" href="https://www.instagram.com/norbidata?utm_source=qr&evlk=MWZudm53YnhnOGpsZw==" target="_blank" rel="noopener noreferrer" title="Instagram" aria-label="Instagram">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+          </svg>
+        </a>
 
-      <!-- Compartir -->
-      <button type="button" class="action-btn" onclick="shareCard()" aria-label="Share card">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M12 15V3" />
-          <path d="m7 8 5-5 5 5" />
-          <path d="M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4" />
-        </svg>
-      </button>
-    </section>
-
-    <section class="about-card">
-      <h2 class="about-title" id="aboutTitle">About Me</h2>
-      <p class="about-desc" id="aboutDesc">
-        Civil engineer in structural design, site supervision, and infrastructure with technical precision.
-      </p>
-    </section>
-
-    <section class="contact-details">
-      <p class="contact-line">
-        Instagram: <a href="https://instagram.com/mosccs" target="_blank" rel="noopener noreferrer">@mosccs</a>
-      </p>
-      <p class="contact-line">
-        WhatsApp: <a href="https://wa.me/201096137972" target="_blank" rel="noopener noreferrer">+201096137972</a>
-      </p>
-    </section>
-
-    <section class="qr-card">
-      <div class="qr-meta">
-        <h2 class="qr-title" id="qrTitle">Scan to Connect</h2>
-        <p class="qr-subtitle" id="qrSubtitle">Digital Business Card · Mostafa Zaky</p>
+        <button type="button" class="circle-btn" onclick="copyLink()" title="Compartir / Copiar enlace" aria-label="Compartir / Copiar enlace">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 15V3"></path>
+            <path d="m7 8 5-5 5 5"></path>
+            <path d="M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"></path>
+          </svg>
+        </button>
       </div>
-      <div class="qr-box" id="qrCode" aria-label="QR Code"></div>
-    </section>
+
+      <section class="info-box">
+        <h2 id="aboutTitle">Sobre Nosotros</h2>
+        <p id="aboutText">Sistemas de gestión, chatbots, edición de imágenes y logos, páginas web, tarjetas digitales y traducción.</p>
+      </section>
+
+      <div class="direct-lines">
+        <a class="direct-line" href="https://www.instagram.com/norbidata?utm_source=qr&evlk=MWZudm53YnhnOGpsZw==" target="_blank" rel="noopener noreferrer">
+          <strong>Instagram:</strong> <span class="highlight">@norbidata</span>
+        </a>
+        <a class="direct-line" id="waDirectLine" href="https://wa.me/201096137972?text=Hola%20Norbidata%2C%20me%20gustar%C3%ADa%20recibir%20informaci%C3%B3n." target="_blank" rel="noopener noreferrer">
+          <strong>WhatsApp:</strong> <span class="highlight">+201096137972</span>
+        </a>
+      </div>
+
+      <div class="qr-card" onclick="openQR()" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openQR();}">
+        <div class="qr-card-text">
+          <h3 id="qrCardTitle">Escanear para Conectar</h3>
+          <p id="qrCardSub">Tarjeta Digital · Norbidata</p>
+        </div>
+        <div class="qr-thumb-wrap">
+          <img id="qrThumb" alt="QR Norbidata" />
+        </div>
+      </div>
+
+      <div class="footer" id="cardFooter">Norbidata © 2026 · Todos los derechos reservados</div>
+    </div>
   </main>
 
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <!-- Modal Datos de Contacto -->
+  <div class="modal-backdrop" id="contactModal" onclick="closeModal(event, 'contactModal')">
+    <div class="modal">
+      <h3>Norbidata</h3>
+      <p id="modalContactSub">Datos de contacto directo</p>
+      <div class="contact-box" id="contactBox">
+        <strong>Nombre:</strong> Norbidata<br />
+        <strong>Teléfono / WhatsApp:</strong> +201096137972
+      </div>
+
+      <div class="save-card-panel" id="saveContactPanel">
+        <div id="savePanelText">
+          <strong>Nombre para guardar:</strong> Norbidata<br />
+          <strong>Número para guardar:</strong> +201096137972
+        </div>
+        <div style="margin-top: 8px; display: flex; gap: 6px; flex-wrap: wrap;">
+          <a class="btn btn-primary" style="flex:1; padding:8px 10px; font-size:12px;" href="tel:+201096137972" id="btnOpenDialer">📞 Abrir en teléfono</a>
+          <button type="button" class="btn btn-secondary" style="flex:1; padding:8px 10px; font-size:12px;" onclick="copyPhone()" id="btnCopyInPanel">📋 Copiar</button>
+        </div>
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" class="btn btn-primary" onclick="toggleSaveContactPanel()" id="btnSaveContact">💾 Guardar contacto</button>
+        <a class="btn btn-secondary" href="https://wa.me/201096137972" target="_blank" rel="noopener noreferrer" id="btnModalWA">💬 Ir a WhatsApp</a>
+        <button type="button" class="btn btn-secondary" onclick="closeContactModal()" id="btnCloseContact">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal QR -->
+  <div class="modal-backdrop" id="qrModal" onclick="closeModal(event, 'qrModal')">
+    <div class="modal">
+      <h3 id="qrTitle">Escanea para abrir la tarjeta</h3>
+      <p id="qrDesc">Este código QR abre la tarjeta digital de <strong>Norbidata</strong>.</p>
+      <div class="qr-box">
+        <img id="qrImage" alt="Código QR Tarjeta Digital Norbidata" />
+      </div>
+      <button type="button" class="btn btn-secondary" style="width:100%" onclick="closeQRModal()" id="btnCloseQR">Cerrar</button>
+    </div>
+  </div>
+
+  <!-- Botón Flotante Asistente -->
+  <button type="button" class="chat-fab" onclick="toggleChat()" id="chatFab">💬 Asistente</button>
+
+  <!-- Ventana Flotante del Chatbot -->
+  <section class="chat-window" id="chatWindow" aria-label="Asistente Norbidata">
+    <div class="chat-header">
+      <div>
+        <div class="chat-header-title" id="chatTitle">Asistente Norbidata</div>
+        <div class="chat-header-sub" id="chatSub">● Respuestas rápidas</div>
+      </div>
+      <button type="button" class="chat-close" onclick="toggleChat()" aria-label="Cerrar chat">×</button>
+    </div>
+
+    <div class="chat-body" id="chatBody"></div>
+
+    <div class="quick-questions" id="quickChips"></div>
+
+    <div class="chat-footer">
+      <div class="input-row">
+        <input type="text" id="userInput" placeholder="Escribe tu consulta aquí..." onkeydown="if(event.key==='Enter'){event.preventDefault();sendUserMessage();}" />
+        <button type="button" class="send-btn" onclick="sendUserMessage()" aria-label="Enviar mensaje">➤</button>
+      </div>
+      <button type="button" class="wa-direct-btn" onclick="sendToWhatsApp()" id="btnSendWA">Enviar consulta por WhatsApp</button>
+    </div>
+  </section>
 
   <script>
-    const translations = {
-      en: {
-        role: 'Civil Engineer',
-        specialty: 'Civil Engineering &amp;<br />Structural Design',
-        aboutTitle: 'About Me',
-        aboutDesc: 'Civil engineer in structural design, site supervision, and infrastructure with technical precision.',
-        qrTitle: 'Scan to Connect',
-        qrSubtitle: 'Digital Business Card · Mostafa Zaky',
-        copied: 'Link copied to clipboard'
-      },
+    const PHONE_WA = "201096137972";
+    const PHONE_DISPLAY = "+201096137972";
+    const CONTACT_NAME = "Norbidata";
+    const IG_URL = "https://www.instagram.com/norbidata?utm_source=qr&evlk=MWZudm53YnhnOGpsZw==";
+    const WEB_URL = "https://webpage.norbidatasolucion.workers.dev/";
+    const CARD_URL = "";
+
+    let currentLang = "es";
+    let toastTimer = null;
+
+    const UI_TEXT = {
       es: {
-        role: 'Ingeniero Civil',
-        specialty: 'Ingeniería Civil y<br />Diseño Estructural',
-        aboutTitle: 'Sobre Mí',
-        aboutDesc: 'Ingeniero civil en diseño estructural, supervisión de obra e infraestructura con precisión técnica.',
-        qrTitle: 'Escanear para Conectar',
-        qrSubtitle: 'Tarjeta Digital · Mostafa Zaky',
-        copied: 'Enlace copiado al portapapeles'
+        pageTitle: "Norbidata — Tarjeta Digital",
+        heroRole: "Soluciones Digitales",
+        heroSub: "Sistemas de Gestión, Chatbots, Web y Tarjetas Digitales",
+        specialtyText: "Sistemas de Gestión &amp;<br />Soluciones Digitales",
+        aboutTitle: "Sobre Nosotros",
+        aboutText: "Sistemas de gestión, chatbots, edición de imágenes y logos, páginas web, tarjetas digitales y traducción.",
+        igLabel: "Instagram:",
+        waLabel: "WhatsApp:",
+        qrCardTitle: "Escanear para Conectar",
+        qrCardSub: "Tarjeta Digital · Norbidata",
+        waGreeting: "Hola Norbidata, me gustaría recibir información.",
+        footer: "Norbidata © 2026 · Todos los derechos reservados",
+        modalContactSub: "Datos de contacto directo",
+        contactBox: `<strong>Nombre:</strong> ${CONTACT_NAME}<br /><strong>Teléfono / WhatsApp:</strong> ${PHONE_DISPLAY}`,
+        savePanelText: `<strong>Nombre para guardar:</strong> ${CONTACT_NAME}<br /><strong>Número para guardar:</strong> ${PHONE_DISPLAY}`,
+        btnOpenDialer: "📞 Abrir en teléfono",
+        btnCopyInPanel: "📋 Copiar",
+        btnSaveContact: "💾 Guardar contacto",
+        btnModalWA: "💬 Ir a WhatsApp",
+        btnCloseContact: "Cerrar",
+        qrTitle: "Escanea para abrir la tarjeta",
+        qrDesc: "Este código QR abre la tarjeta digital de <strong>Norbidata</strong>.",
+        btnCloseQR: "Cerrar",
+        chatFab: "💬 Asistente",
+        chatTitle: "Asistente Norbidata",
+        chatSub: "● Respuestas rápidas",
+        welcomeMsg: "¡Hola! Soy el asistente de <strong>Norbidata</strong>. Pregunta por nuestros servicios, sistemas, precios, pagos o entregas.",
+        inputPlaceholder: "Escribe tu consulta aquí...",
+        btnSendWA: "Enviar consulta por WhatsApp",
+        phoneCopied: "Número +201096137972 copiado.",
+        linkCopied: "¡Enlace de la tarjeta copiado!",
+        chips: ["¿Qué servicios ofrecen?", "Sistemas de gestión", "Chatbot", "Tarjeta digital", "Precios y pagos"],
+        fallbackReply: "Gracias por escribir a Norbidata. Si deseas más detalles o atención directa, contáctanos por WhatsApp al +201096137972.",
+        waPrefix: "Hola Norbidata, tengo esta consulta: ",
+        waDefault: "Hola Norbidata, me gustaría recibir información sobre sus servicios."
+      },
+      en: {
+        pageTitle: "Norbidata — Digital Card",
+        heroRole: "Digital Solutions",
+        heroSub: "Management Systems, Chatbots, Web & Digital Cards",
+        specialtyText: "Management Systems &amp;<br />Digital Solutions",
+        aboutTitle: "About Us",
+        aboutText: "Management systems, chatbots, image and logo editing, websites, digital cards, and translation.",
+        igLabel: "Instagram:",
+        waLabel: "WhatsApp:",
+        qrCardTitle: "Scan to Connect",
+        qrCardSub: "Digital Business Card · Norbidata",
+        waGreeting: "Hello Norbidata, I would like to get more information.",
+        footer: "Norbidata © 2026 · All rights reserved",
+        modalContactSub: "Direct contact details",
+        contactBox: `<strong>Name:</strong> ${CONTACT_NAME}<br /><strong>Phone / WhatsApp:</strong> ${PHONE_DISPLAY}`,
+        savePanelText: `<strong>Name to save:</strong> ${CONTACT_NAME}<br /><strong>Number to save:</strong> ${PHONE_DISPLAY}`,
+        btnOpenDialer: "📞 Open dialer",
+        btnCopyInPanel: "📋 Copy",
+        btnSaveContact: "💾 Save contact",
+        btnModalWA: "💬 Open WhatsApp",
+        btnCloseContact: "Close",
+        qrTitle: "Scan to open the card",
+        qrDesc: "This QR code opens the digital card of <strong>Norbidata</strong>.",
+        btnCloseQR: "Close",
+        chatFab: "💬 Assistant",
+        chatTitle: "Norbidata Assistant",
+        chatSub: "● Instant replies",
+        welcomeMsg: "Hi! I'm the <strong>Norbidata</strong> assistant. Ask about our services, systems, pricing, payments, or delivery.",
+        inputPlaceholder: "Type your question here...",
+        btnSendWA: "Send inquiry via WhatsApp",
+        phoneCopied: "Number +201096137972 copied.",
+        linkCopied: "Card link copied!",
+        chips: ["What services do you offer?", "Management systems", "Chatbot", "Digital card", "Pricing & payments"],
+        fallbackReply: "Thanks for reaching out to Norbidata. For more details or direct support, message us on WhatsApp at +201096137972.",
+        waPrefix: "Hello Norbidata, I have this question: ",
+        waDefault: "Hello Norbidata, I would like information about your services."
       }
     };
 
-    function setLanguage(lang) {
-      const t = translations[lang] || translations.en;
-      document.documentElement.lang = lang;
-      document.getElementById('roleText').innerHTML = t.role;
-      document.getElementById('specialtyText').innerHTML = t.specialty;
-      document.getElementById('aboutTitle').textContent = t.aboutTitle;
-      document.getElementById('aboutDesc').textContent = t.aboutDesc;
-      document.getElementById('qrTitle').textContent = t.qrTitle;
-      document.getElementById('qrSubtitle').textContent = t.qrSubtitle;
+    const KNOWLEDGE_BASE = [
+      {
+        keys: ["servicio", "servicios", "ofrecen", "hacen", "service", "services", "offer", "do"],
+        es: "En Norbidata ofrecemos: sistemas de gestión, chatbots, edición de imágenes y logos, páginas web, tarjetas digitales y traducción.",
+        en: "At Norbidata we offer: management systems, chatbots, image and logo editing, websites, digital cards, and translation."
+      },
+      {
+        keys: ["sistema", "sistemas", "gestion", "gestión", "system", "systems", "management"],
+        es: "Desarrollamos sistemas de gestión a medida para organizar procesos, registros y operaciones de tu negocio.",
+        en: "We build tailored management systems to organize your business processes, records, and operations."
+      },
+      {
+        keys: ["chatbot", "bot", "chat", "automatizacion", "automatización", "automation"],
+        es: "Implementamos chatbots para responder consultas frecuentes, orientar clientes y agilizar la comunicación por WhatsApp o web.",
+        en: "We set up chatbots to answer common questions, guide customers, and streamline communication via WhatsApp or web."
+      },
+      {
+        keys: ["tarjeta", "digital", "qr", "card"],
+        es: "Creamos tarjetas digitales interactivas con acceso rápido a contacto, redes sociales, sitio web, código QR y asistente.",
+        en: "We create interactive digital cards with quick access to contact info, social media, website, QR code, and assistant."
+      },
+      {
+        keys: ["precio", "precios", "costo", "cotizacion", "cotización", "pago", "pagos", "price", "pricing", "cost", "payment", "payments"],
+        es: "Las tarifas varían según el alcance y los requerimientos del proyecto. Escríbenos por WhatsApp al +201096137972 para enviarte una cotización y detalles de pago.",
+        en: "Pricing depends on project scope and requirements. Message us on WhatsApp at +201096137972 for a quote and payment details."
+      },
+      {
+        keys: ["entrega", "entregas", "tiempo", "plazo", "delivery", "time", "turnaround"],
+        es: "Los tiempos de entrega dependen de la complejidad de cada servicio. Consúltanos por WhatsApp indicando lo que necesitas.",
+        en: "Delivery times depend on the complexity of each service. Reach out on WhatsApp with what you need."
+      }
+    ];
 
-      document.querySelectorAll('.lang-btn').forEach((btn) => {
-        btn.classList.toggle('active', btn.dataset.lang === lang);
+    function showToast(msg) {
+      const box = document.getElementById("toastBox");
+      box.textContent = msg;
+      box.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => box.classList.remove("show"), 2600);
+    }
+
+    function getCardTargetUrl() {
+      if (CARD_URL && CARD_URL.trim()) return CARD_URL.trim();
+      if (window.location.href && window.location.href.startsWith("http")) return window.location.href;
+      return WEB_URL;
+    }
+
+    function updateQRs() {
+      const target = encodeURIComponent(getCardTargetUrl());
+      const src = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${target}`;
+      document.getElementById("qrImage").src = src;
+      document.getElementById("qrThumb").src = src;
+    }
+
+    function updateWhatsAppLinks(lang) {
+      const greeting = encodeURIComponent(UI_TEXT[lang].waGreeting);
+      const url = `https://wa.me/${PHONE_WA}?text=${greeting}`;
+      document.getElementById("waCircleBtn").href = url;
+      document.getElementById("waDirectLine").href = url;
+    }
+
+    function renderChips(lang) {
+      const container = document.getElementById("quickChips");
+      container.innerHTML = "";
+      UI_TEXT[lang].chips.forEach((label) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "chip";
+        btn.textContent = label;
+        btn.onclick = () => handleQuery(label);
+        container.appendChild(btn);
       });
     }
 
-    function showToast(message) {
-      const toast = document.getElementById('toast');
-      toast.textContent = message;
-      toast.classList.add('show');
-      clearTimeout(window.__toastTimer);
-      window.__toastTimer = setTimeout(() => {
-        toast.classList.remove('show');
-      }, 2200);
+    function appendMessage(text, sender, isHtml = false) {
+      const body = document.getElementById("chatBody");
+      const div = document.createElement("div");
+      div.className = `msg ${sender === "user" ? "msg-user" : "msg-bot"}`;
+      if (isHtml) div.innerHTML = text;
+      else div.textContent = text;
+      body.appendChild(div);
+      body.scrollTop = body.scrollHeight;
     }
 
-    async function shareCard() {
-      const shareUrl = window.location.href.startsWith('http')
-        ? window.location.href
-        : 'https://serviciochat.github.io';
-
-      if (navigator.share) {
-        try {
-          await navigator.share({
-            title: 'Mostafa Zaky — Civil Engineer',
-            text: 'Mostafa Zaky · Civil Engineering & Structural Design',
-            url: shareUrl
-          });
-          return;
-        } catch (err) {
-          if (err && err.name === 'AbortError') return;
+    function findReply(query, lang) {
+      const clean = query.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+      for (const item of KNOWLEDGE_BASE) {
+        if (item.keys.some((k) => clean.includes(k))) {
+          return item[lang];
         }
       }
+      return UI_TEXT[lang].fallbackReply;
+    }
 
+    function handleQuery(text) {
+      const trimmed = text.trim();
+      if (!trimmed) return;
+      appendMessage(trimmed, "user", false);
+      const reply = findReply(trimmed, currentLang);
+      setTimeout(() => appendMessage(reply, "bot", false), 140);
+    }
+
+    function sendUserMessage() {
+      const input = document.getElementById("userInput");
+      handleQuery(input.value);
+      input.value = "";
+    }
+
+    function sendToWhatsApp() {
+      const input = document.getElementById("userInput");
+      const typed = input.value.trim();
+      const msg = typed ? `${UI_TEXT[currentLang].waPrefix}${typed}` : UI_TEXT[currentLang].waDefault;
+      window.open(`https://wa.me/${PHONE_WA}?text=${encodeURIComponent(msg)}`, "_blank", "noopener,noreferrer");
+    }
+
+    function setLanguage(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang;
+      const t = UI_TEXT[lang];
+
+      document.title = t.pageTitle;
+      document.getElementById("btnES").classList.toggle("active", lang === "es");
+      document.getElementById("btnEN").classList.toggle("active", lang === "en");
+
+      document.getElementById("heroRole").textContent = t.heroRole;
+      document.getElementById("heroSub").textContent = t.heroSub;
+      document.getElementById("specialtyText").innerHTML = t.specialtyText;
+      document.getElementById("aboutTitle").textContent = t.aboutTitle;
+      document.getElementById("aboutText").textContent = t.aboutText;
+      document.getElementById("qrCardTitle").textContent = t.qrCardTitle;
+      document.getElementById("qrCardSub").textContent = t.qrCardSub;
+      document.getElementById("cardFooter").textContent = t.footer;
+
+      document.getElementById("waDirectLine").innerHTML = `<strong>${t.waLabel}</strong> <span class="highlight">${PHONE_DISPLAY}</span>`;
+      document.querySelector(".direct-line").innerHTML = `<strong>${t.igLabel}</strong> <span class="highlight">@norbidata</span>`;
+
+      document.getElementById("modalContactSub").textContent = t.modalContactSub;
+      document.getElementById("contactBox").innerHTML = t.contactBox;
+      document.getElementById("savePanelText").innerHTML = t.savePanelText;
+      document.getElementById("btnOpenDialer").textContent = t.btnOpenDialer;
+      document.getElementById("btnCopyInPanel").textContent = t.btnCopyInPanel;
+      document.getElementById("btnSaveContact").textContent = t.btnSaveContact;
+      document.getElementById("btnModalWA").textContent = t.btnModalWA;
+      document.getElementById("btnCloseContact").textContent = t.btnCloseContact;
+
+      document.getElementById("qrTitle").textContent = t.qrTitle;
+      document.getElementById("qrDesc").innerHTML = t.qrDesc;
+      document.getElementById("btnCloseQR").textContent = t.btnCloseQR;
+
+      document.getElementById("chatFab").textContent = t.chatFab;
+      document.getElementById("chatTitle").textContent = t.chatTitle;
+      document.getElementById("chatSub").textContent = t.chatSub;
+      document.getElementById("userInput").placeholder = t.inputPlaceholder;
+      document.getElementById("btnSendWA").textContent = t.btnSendWA;
+
+      updateWhatsAppLinks(lang);
+      renderChips(lang);
+      document.getElementById("chatBody").innerHTML = "";
+      appendMessage(t.welcomeMsg, "bot", true);
+    }
+
+    function openContactModal() {
+      document.getElementById("contactModal").classList.add("open");
+    }
+
+    function closeContactModal() {
+      document.getElementById("contactModal").classList.remove("open");
+      document.getElementById("saveContactPanel").classList.remove("open");
+    }
+
+    function toggleSaveContactPanel() {
+      document.getElementById("saveContactPanel").classList.toggle("open");
+    }
+
+    function copyPhone() {
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        await navigator.clipboard.writeText(shareUrl);
+        navigator.clipboard.writeText(PHONE_DISPLAY).catch(() => {});
       }
-      const currentLang = document.documentElement.lang || 'en';
-      showToast(translations[currentLang].copied);
+      showToast(UI_TEXT[currentLang].phoneCopied);
     }
 
-    window.addEventListener('DOMContentLoaded', () => {
-      const qrContainer = document.getElementById('qrCode');
-      const targetUrl = window.location.href.startsWith('http')
-        ? window.location.href
-        : 'https://serviciochat.github.io/?card=mostafa-zaky-v2';
+    function openQR() {
+      updateQRs();
+      document.getElementById("qrModal").classList.add("open");
+    }
 
-      function renderQR() {
-        if (!window.QRCode) {
-          setTimeout(renderQR, 100);
-          return;
-        }
-        qrContainer.innerHTML = '';
-        new QRCode(qrContainer, {
-          text: targetUrl,
-          width: 96,
-          height: 96,
-          colorDark: '#0b1417',
-          colorLight: '#ffffff',
-          correctLevel: QRCode.CorrectLevel.M
-        });
+    function closeQRModal() {
+      document.getElementById("qrModal").classList.remove("open");
+    }
+
+    function closeModal(event, id) {
+      if (event.target.id === id) {
+        if (id === "contactModal") closeContactModal();
+        if (id === "qrModal") closeQRModal();
       }
+    }
 
-      renderQR();
-    });
+    function copyLink() {
+      const linkToCopy = getCardTargetUrl();
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(linkToCopy).catch(() => {});
+      }
+      showToast(UI_TEXT[currentLang].linkCopied);
+    }
+
+    function toggleChat() {
+      document.getElementById("chatWindow").classList.toggle("open");
+    }
+
+    updateQRs();
+    setLanguage("es");
   </script>
 </body>
 </html>
