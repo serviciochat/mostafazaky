@@ -37,14 +37,14 @@
       max-width: 480px;
       background-color: var(--bg-card);
       position: relative;
-      padding-bottom: 14px;
+      padding-bottom: 10px;
     }
 
-    /* Foto superior más compacta manteniendo mismo ancho */
+    /* Foto superior más corta manteniendo mismo ancho */
     .hero-wrapper {
       position: relative;
       width: 100%;
-      height: 330px;
+      height: 245px;
       overflow: hidden;
       background-color: #151c1f;
     }
@@ -63,8 +63,8 @@
       background: linear-gradient(
         to bottom,
         rgba(8, 13, 15, 0.04) 0%,
-        rgba(8, 13, 15, 0.22) 42%,
-        rgba(8, 13, 15, 0.90) 82%,
+        rgba(8, 13, 15, 0.25) 38%,
+        rgba(8, 13, 15, 0.92) 82%,
         var(--bg-card) 100%
       );
       pointer-events: none;
@@ -73,8 +73,8 @@
     /* Selector EN / ES */
     .lang-switcher {
       position: absolute;
-      top: 12px;
-      right: 12px;
+      top: 10px;
+      right: 10px;
       z-index: 10;
       display: flex;
       align-items: center;
@@ -88,9 +88,9 @@
       border: none;
       background: transparent;
       color: #d0d7da;
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 700;
-      padding: 3px 9px;
+      padding: 2px 8px;
       border-radius: 999px;
       cursor: pointer;
     }
@@ -103,52 +103,54 @@
     /* Nombre y puesto */
     .hero-info {
       position: absolute;
-      left: 18px;
-      right: 18px;
-      bottom: 4px;
+      left: 16px;
+      right: 16px;
+      bottom: 2px;
       z-index: 5;
     }
 
     .name-heading {
-      font-size: 31px;
+      font-size: 27px;
       line-height: 1.02;
       font-weight: 800;
       letter-spacing: 0.3px;
       color: #ffffff;
       text-transform: uppercase;
-      margin-bottom: 4px;
+      margin-bottom: 3px;
     }
 
     .role-title {
-      font-size: 15.5px;
+      font-size: 14.5px;
       font-weight: 700;
       color: var(--accent-gold);
-      margin-bottom: 2px;
+      margin-bottom: 1px;
     }
 
     .role-subtitle {
-      font-size: 12px;
-      line-height: 1.25;
+      font-size: 11.5px;
+      line-height: 1.22;
       color: #d7e0e3;
     }
 
     /* Contenido inferior compacto */
     .content-body {
-      padding: 6px 18px 0;
+      padding: 5px 16px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
     }
 
     .specialty-row {
       display: flex;
       align-items: center;
-      gap: 12px;
-      margin-bottom: 10px;
+      gap: 10px;
     }
 
     .specialty-icon-box {
-      width: 36px;
-      height: 36px;
-      min-width: 36px;
-      border-radius: 9px;
+      width: 32px;
+      height: 32px;
+      min-width: 32px;
+      border-radius: 8px;
       background-color: #15221b;
       border: 1px solid #23382c;
       display: flex;
@@ -158,8 +160,8 @@
     }
 
     .specialty-text {
-      font-size: 13.5px;
-      line-height: 1.25;
+      font-size: 12.5px;
+      line-height: 1.2;
       font-weight: 500;
       color: #eef3f5;
     }
@@ -169,13 +171,12 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 8px;
-      margin-bottom: 10px;
+      gap: 6px;
     }
 
     .circle-btn {
-      width: 44px;
-      height: 44px;
+      width: 38px;
+      height: 38px;
       border-radius: 50%;
       background-color: var(--btn-white);
       color: var(--btn-icon);
@@ -188,8 +189,8 @@
     }
 
     .circle-btn svg {
-      width: 19px;
-      height: 19px;
+      width: 17px;
+      height: 17px;
       fill: currentColor;
     }
 
@@ -197,21 +198,20 @@
     .info-box {
       background-color: var(--bg-panel);
       border: 1px solid var(--border-panel);
-      border-radius: 12px;
-      padding: 10px 14px;
-      margin-bottom: 10px;
+      border-radius: 10px;
+      padding: 8px 12px;
     }
 
     .info-box-title {
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 700;
       color: #ffffff;
-      margin-bottom: 3px;
+      margin-bottom: 2px;
     }
 
     .info-box-text {
-      font-size: 12.5px;
-      line-height: 1.32;
+      font-size: 12px;
+      line-height: 1.28;
       color: #d0d9dc;
     }
 
@@ -219,9 +219,8 @@
     .contact-lines {
       display: flex;
       flex-direction: column;
-      gap: 2px;
-      margin-bottom: 10px;
-      font-size: 13px;
+      gap: 1px;
+      font-size: 12.5px;
       color: #dce4e7;
     }
 
@@ -231,27 +230,27 @@
       font-weight: 500;
     }
 
-    /* QR apuntando a la tarjeta */
+    /* QR apuntando a https://serviciochat.github.io/mostafazaky/ */
     .qr-card {
       background-color: var(--bg-panel);
       border: 1px solid var(--border-panel);
-      border-radius: 12px;
-      padding: 10px 14px;
+      border-radius: 10px;
+      padding: 8px 12px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
     }
 
     .qr-title {
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 700;
       color: #ffffff;
       margin-bottom: 2px;
     }
 
     .qr-subtitle {
-      font-size: 11.5px;
+      font-size: 11px;
       color: var(--text-muted);
     }
 
@@ -263,11 +262,11 @@
     }
 
     .qr-box {
-      width: 68px;
-      height: 68px;
-      min-width: 68px;
+      width: 58px;
+      height: 58px;
+      min-width: 58px;
       background-color: #ffffff;
-      border-radius: 8px;
+      border-radius: 7px;
       padding: 4px;
       display: flex;
       align-items: center;
@@ -283,15 +282,15 @@
 
     .toast-notice {
       position: fixed;
-      bottom: 16px;
+      bottom: 14px;
       left: 50%;
       transform: translateX(-50%);
       background-color: #202c31;
       color: #ffffff;
       border: 1px solid #35474f;
-      padding: 8px 16px;
+      padding: 7px 14px;
       border-radius: 999px;
-      font-size: 13px;
+      font-size: 12.5px;
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.25s ease;
@@ -325,7 +324,7 @@
     <section class="content-body">
       <div class="specialty-row">
         <div class="specialty-icon-box" aria-hidden="true">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
             <rect x="4" y="3" width="16" height="18" rx="2" />
             <line x1="8" y1="7" x2="10" y2="7" />
             <line x1="14" y1="7" x2="16" y2="7" />
@@ -385,11 +384,11 @@
           <h3 class="qr-title" id="qr-title">Scan to Connect</h3>
           <p class="qr-subtitle" id="qr-subtitle">Digital Business Card · Mostafa Zaky</p>
         </div>
-        <a class="qr-link" href="https://serviciochat.github.io" target="_blank" rel="noopener noreferrer" aria-label="Open Digital Business Card">
+        <a class="qr-link" href="https://serviciochat.github.io/mostafazaky/" target="_blank" rel="noopener noreferrer" aria-label="Open Digital Business Card">
           <div class="qr-box">
             <img
               id="qr-image"
-              src="https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=https%3A%2F%2Fserviciochat.github.io"
+              src="https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=https%3A%2F%2Fserviciochat.github.io%2Fmostafazaky%2F"
               alt="QR Code Mostafa Zaky Card"
             />
           </div>
@@ -401,6 +400,8 @@
   <div class="toast-notice" id="toast-notice"></div>
 
   <script>
+    const CARD_URL = "https://serviciochat.github.io/mostafazaky/";
+
     const translations = {
       en: {
         roleTitle: "Civil Engineer",
@@ -452,8 +453,8 @@
     async function shareCard() {
       const shareData = {
         title: "Mostafa Zaky — Digital Business Card",
-        text: "Mostafa Zaky — Civil Engineer | WhatsApp: +201096137972",
-        url: "https://serviciochat.github.io"
+        text: "Mostafa Zaky — Civil Engineer",
+        url: CARD_URL
       };
 
       if (navigator.share) {
@@ -465,7 +466,7 @@
 
       if (navigator.clipboard) {
         try {
-          await navigator.clipboard.writeText("https://serviciochat.github.io");
+          await navigator.clipboard.writeText(CARD_URL);
           showToast(translations[currentLang].copiedText);
         } catch (_) {}
       }
