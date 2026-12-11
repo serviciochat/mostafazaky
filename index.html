@@ -6,15 +6,15 @@
   <title>Mostafa Zaky — Digital Business Card</title>
   <style>
     :root {
-      --bg-outer: #080d0f;
-      --bg-card: #080d0f;
-      --bg-panel: #141b1e;
-      --border-panel: #242e33;
-      --text-main: #f5f7f8;
-      --text-muted: #98a4a8;
+      --bg-outer: #090d0e;
+      --bg-card: #0b1113;
+      --bg-panel: #151d20;
+      --border-panel: #253034;
+      --text-main: #f4f7f8;
+      --text-muted: #9aa7ac;
       --accent-gold: #f5b82e;
       --btn-white: #ffffff;
-      --btn-icon: #080d0f;
+      --btn-icon: #0b1113;
     }
 
     * {
@@ -29,33 +29,30 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       display: flex;
       justify-content: center;
-      min-height: 100dvh;
+      min-height: 100vh;
     }
 
     .card-container {
       width: 100%;
       max-width: 480px;
-      min-height: 100dvh;
       background-color: var(--bg-card);
+      min-height: 100vh;
       position: relative;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      padding-bottom: 16px;
+      padding-bottom: 32px;
     }
 
-    /* Imagen superior completa sin compactar ni cortar de forma agresiva */
+    /* Hero / Foto superior */
     .hero-wrapper {
       position: relative;
       width: 100%;
+      height: 520px;
       overflow: hidden;
-      background-color: #151c1f;
+      background-color: #182023;
     }
 
     .hero-photo {
       width: 100%;
-      height: auto;
-      max-height: 430px;
+      height: 100%;
       object-fit: cover;
       object-position: center top;
       display: block;
@@ -66,14 +63,15 @@
       inset: 0;
       background: linear-gradient(
         to bottom,
-        rgba(8, 13, 15, 0) 45%,
-        rgba(8, 13, 15, 0.75) 82%,
+        rgba(11, 17, 19, 0.08) 0%,
+        rgba(11, 17, 19, 0.25) 45%,
+        rgba(11, 17, 19, 0.88) 82%,
         var(--bg-card) 100%
       );
       pointer-events: none;
     }
 
-    /* Selector EN / ES */
+    /* Selector de idioma EN / ES */
     .lang-switcher {
       position: absolute;
       top: 14px;
@@ -81,29 +79,32 @@
       z-index: 10;
       display: flex;
       align-items: center;
-      background-color: rgba(25, 29, 31, 0.85);
-      border: 1px solid rgba(255, 255, 255, 0.14);
+      background-color: rgba(24, 30, 33, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.12);
       border-radius: 999px;
       padding: 3px;
+      backdrop-filter: blur(6px);
     }
 
     .lang-btn {
       border: none;
       background: transparent;
-      color: #d0d7da;
+      color: #cfd8dc;
       font-size: 11px;
       font-weight: 700;
+      letter-spacing: 0.4px;
       padding: 4px 10px;
       border-radius: 999px;
       cursor: pointer;
+      transition: background-color 0.2s ease, color 0.2s ease;
     }
 
     .lang-btn.active {
-      background-color: #5a6063;
+      background-color: #555c60;
       color: #ffffff;
     }
 
-    /* Nombre y puesto con tamaños originales */
+    /* Información principal encima del degradado */
     .hero-info {
       position: absolute;
       left: 20px;
@@ -114,74 +115,73 @@
 
     .name-heading {
       font-size: 36px;
-      line-height: 1.04;
+      line-height: 1.05;
       font-weight: 800;
       letter-spacing: 0.3px;
       color: #ffffff;
       text-transform: uppercase;
-      margin-bottom: 6px;
+      margin-bottom: 8px;
     }
 
     .role-title {
       font-size: 17px;
       font-weight: 700;
       color: var(--accent-gold);
-      margin-bottom: 3px;
+      margin-bottom: 4px;
     }
 
     .role-subtitle {
       font-size: 13.5px;
-      line-height: 1.3;
-      color: #d7e0e3;
+      line-height: 1.35;
+      color: #d6dfe2;
+      font-weight: 400;
     }
 
-    /* Contenido inferior */
+    /* Cuerpo inferior */
     .content-body {
-      padding: 8px 20px 0;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      flex: 1;
-      justify-content: space-between;
+      padding: 12px 20px 0;
     }
 
+    /* Specialty / Icono + texto */
     .specialty-row {
       display: flex;
       align-items: center;
       gap: 14px;
+      margin-bottom: 22px;
     }
 
     .specialty-icon-box {
-      width: 42px;
-      height: 42px;
-      min-width: 42px;
+      width: 44px;
+      height: 44px;
+      min-width: 44px;
       border-radius: 10px;
-      background-color: #15221b;
-      border: 1px solid #23382c;
+      background-color: #16231c;
+      border: 1px solid #243b2e;
       display: flex;
       align-items: center;
       justify-content: center;
-      color: #d7c35a;
+      color: #d9c55b;
     }
 
     .specialty-text {
       font-size: 15px;
-      line-height: 1.28;
+      line-height: 1.3;
       font-weight: 500;
       color: #eef3f5;
     }
 
-    /* 5 botones circulares */
+    /* Fila de 5 botones circulares */
     .action-buttons {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 10px;
+      margin-bottom: 22px;
     }
 
     .circle-btn {
-      width: 50px;
-      height: 50px;
+      width: 52px;
+      height: 52px;
       border-radius: 50%;
       background-color: var(--btn-white);
       color: var(--btn-icon);
@@ -191,41 +191,49 @@
       justify-content: center;
       text-decoration: none;
       cursor: pointer;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+
+    .circle-btn:hover {
+      transform: translateY(-2px);
+      opacity: 0.92;
     }
 
     .circle-btn svg {
-      width: 21px;
-      height: 21px;
+      width: 22px;
+      height: 22px;
       fill: currentColor;
     }
 
-    /* Caja About Me */
+    /* Tarjeta About Me */
     .info-box {
       background-color: var(--bg-panel);
       border: 1px solid var(--border-panel);
       border-radius: 14px;
-      padding: 13px 16px;
+      padding: 16px 18px;
+      margin-bottom: 22px;
     }
 
     .info-box-title {
       font-size: 15px;
       font-weight: 700;
       color: #ffffff;
-      margin-bottom: 5px;
+      margin-bottom: 8px;
     }
 
     .info-box-text {
-      font-size: 13.5px;
-      line-height: 1.38;
+      font-size: 14px;
+      line-height: 1.45;
       color: #d0d9dc;
     }
 
-    /* Contacto */
+    /* Líneas de contacto directo */
     .contact-lines {
       display: flex;
       flex-direction: column;
-      gap: 4px;
-      font-size: 14px;
+      gap: 6px;
+      margin-bottom: 22px;
+      font-size: 14.5px;
       color: #dce4e7;
     }
 
@@ -235,12 +243,12 @@
       font-weight: 500;
     }
 
-    /* QR apuntando a https://serviciochat.github.io/mostafazaky/ */
+    /* Caja Scan to Connect + QR */
     .qr-card {
       background-color: var(--bg-panel);
       border: 1px solid var(--border-panel);
       border-radius: 14px;
-      padding: 13px 16px;
+      padding: 16px 18px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -251,11 +259,11 @@
       font-size: 15px;
       font-weight: 700;
       color: #ffffff;
-      margin-bottom: 3px;
+      margin-bottom: 4px;
     }
 
     .qr-subtitle {
-      font-size: 12.5px;
+      font-size: 13px;
       color: var(--text-muted);
     }
 
@@ -267,12 +275,12 @@
     }
 
     .qr-box {
-      width: 78px;
-      height: 78px;
-      min-width: 78px;
+      width: 84px;
+      height: 84px;
+      min-width: 84px;
       background-color: #ffffff;
       border-radius: 8px;
-      padding: 5px;
+      padding: 6px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -287,12 +295,12 @@
 
     .toast-notice {
       position: fixed;
-      bottom: 18px;
+      bottom: 20px;
       left: 50%;
       transform: translateX(-50%);
-      background-color: #202c31;
+      background-color: #223036;
       color: #ffffff;
-      border: 1px solid #35474f;
+      border: 1px solid #394d56;
       padding: 8px 16px;
       border-radius: 999px;
       font-size: 13px;
@@ -310,6 +318,7 @@
 <body>
   <main class="card-container">
     <section class="hero-wrapper">
+      <!-- Sube tu archivo foto.jpg en la misma carpeta que index.html -->
       <img src="foto.jpg" alt="Mostafa Zaky" class="hero-photo" />
       <div class="hero-gradient"></div>
 
@@ -342,30 +351,35 @@
       </div>
 
       <div class="action-buttons">
+        <!-- Teléfono -->
         <a class="circle-btn" href="tel:+201096137972" aria-label="Call phone">
           <svg viewBox="0 0 24 24">
             <path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1V20a1 1 0 01-1 1C10.61 21 3 13.39 3 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.46.57 3.58a1 1 0 01-.24 1.01l-2.2 2.2z" />
           </svg>
         </a>
 
+        <!-- Correo -->
         <a class="circle-btn" href="mailto:mostafazaky@example.com" aria-label="Send email">
           <svg viewBox="0 0 24 24">
             <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z" />
           </svg>
         </a>
 
+        <!-- WhatsApp -->
         <a class="circle-btn" href="https://wa.me/201096137972" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
           <svg viewBox="0 0 24 24">
             <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.82 14.02c-.24.68-1.4 1.3-1.93 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.94-4.37-.15-.19-1.18-1.57-1.18-3s.75-2.23 1.02-2.53c.27-.3.59-.38.79-.38h.57c.18 0 .43-.07.67.51.24.59.83 2.03.9 2.18.08.15.13.32.02.52-.1.2-.15.32-.3.5-.15.18-.31.4-.45.54-.15.15-.31.31-.13.61.18.3.8 1.32 1.71 2.13 1.18 1.05 2.17 1.38 2.47 1.53.3.15.48.13.66-.08.18-.2.76-.88.96-1.18.2-.3.4-.25.67-.15.27.1 1.72.81 2.02.96.3.15.5.22.57.34.08.13.08.73-.16 1.41z" />
           </svg>
         </a>
 
+        <!-- Instagram -->
         <a class="circle-btn" href="https://instagram.com/mosccs" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
           <svg viewBox="0 0 24 24">
             <path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 01-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 017.8 2zm-.2 2A3.6 3.6 0 004 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 003.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6zm9.65 1.5a1.25 1.25 0 110 2.5 1.25 1.25 0 010-2.5zM12 7a5 5 0 110 10 5 5 0 010-10zm0 2a3 3 0 100 6 3 3 0 000-6z" />
           </svg>
         </a>
 
+        <!-- Compartir -->
         <button type="button" class="circle-btn" onclick="shareCard()" aria-label="Share card">
           <svg viewBox="0 0 24 24">
             <path d="M12 3l-4.5 4.5 1.41 1.41L11 6.83V16h2V6.83l2.09 2.08 1.41-1.41L12 3zM5 14v5c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2v-5h-2v5H7v-5H5z" />
@@ -393,7 +407,7 @@
             <img
               id="qr-image"
               src="https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=https%3A%2F%2Fserviciochat.github.io%2Fmostafazaky%2F"
-              alt="QR Code Mostafa Zaky Card"
+              alt="QR Code Mostafa Zaky"
             />
           </div>
         </a>
@@ -457,7 +471,7 @@
     async function shareCard() {
       const shareData = {
         title: "Mostafa Zaky — Digital Business Card",
-        text: "Mostafa Zaky — Civil Engineer",
+        text: "Mostafa Zaky — Civil Engineer | WhatsApp: +201096137972",
         url: CARD_URL
       };
 
